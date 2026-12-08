@@ -298,7 +298,7 @@ details.card summary::-webkit-details-marker{display:none}
 <div class="modal-wrap" id="modalWrap" hidden><div class="modal" id="modal"></div></div>
 
 <script>
-window.RIBAT_API = "https://ribat-demo.netlify.app";
+window.RIBAT_API = "";
 /* بيانات تجريبية للتطبيق — تُستخدم أول مرة فقط (وضع العرض المحلي أو الخادم) */
 window.RIBAT_SEED = {
   org: {
@@ -359,10 +359,15 @@ window.RIBAT_SEED = {
       skill: "تسويق وجمع تبرعات", availability: "طوال الأسبوع", status: "active", createdAt: "2026-04-11T09:00:00+02:00", createdBy: "seed" },
     { id: "u-member1", name: "مصطفى الشريف", phone: "01000000008", role: "member", pin: "3333",
       position: "عضو جمعية عمومية", unit: { sec: "s-gen", unit: "u-vol", sub: "" }, task: "متابعة أنشطة التطوع وحضور الاجتماعات",
-      skill: "", availability: "حسب الظروف", status: "active", createdAt: "2026-05-20T09:00:00+02:00", createdBy: "seed" },
+      skill: "", availability: "حسب الظروف", status: "active", membershipUntil: "2027-01-05",
+      createdAt: "2026-05-20T09:00:00+02:00", createdBy: "seed" },
     { id: "u-member2", name: "نادية فؤاد", phone: "01000000009", role: "member", pin: "3333",
       position: "عضو مجلس إدارة", unit: { sec: "s-fund", unit: "u-fin", sub: "" }, task: "مراجعة الميزانية والتقارير المالية",
-      skill: "", availability: "حسب الظروف", status: "active", createdAt: "2026-06-02T09:00:00+02:00", createdBy: "seed" }
+      skill: "", availability: "حسب الظروف", status: "active", membershipUntil: "2026-11-20",
+      createdAt: "2026-06-02T09:00:00+02:00", createdBy: "seed" },
+    { id: "u-recv1", name: "خالد منصور", phone: "01000000010", role: "staff", pin: "1111",
+      position: "مقرر لجنة الاستلام والتقييم", unit: { sec: "s-fund", unit: "u-recv", sub: "" }, task: "مراجعة الحالات الواردة وقرار الاعتماد أو الرفض",
+      skill: "تقييم حالات", availability: "السبت–الخميس ١٠ص–٤م", status: "active", createdAt: "2025-11-10T09:00:00+02:00", createdBy: "seed" }
   ],
 
   cases: [
@@ -397,18 +402,18 @@ window.RIBAT_SEED = {
       ]
     },
     {
-      id: "c-1003", code: "RB-2026-0003", btype: "family", createdAt: "2026-11-24T16:10:00+02:00",
+      id: "c-1003", code: "RB-2026-0003", btype: "family", createdAt: "2026-10-24T16:10:00+02:00",
       createdBy: "u-vol2", createdByName: "سارة إبراهيم",
       bname: "ن. أ. س.", familyName: "ن. أ. س.", guardian: "يتيمة — تحت رعاية الجدة", nationalId: "30101010109876", phone: "01099990003",
       address: "شارع الوحدة — إمبابة", area: "إمبابة", familySize: 3, monthlyIncome: 1800,
       needType: "تجهيز عروسة", needAmount: 9000, urgency: "متوسط",
       publicSummary: "فتاة يتيمة في سن الزواج تعيش مع جدتها بمعاش صغير. تحتاج مساعدة في تجهيز الزواج (أجهزة منزلية أساسية ومفروشات) ولا تملك أي دخل.",
-      researchNote: "بحث اجتماعي ٢٤/١١: الجدة هي المعيلة بمعاش ١٨٠٠ جنيه. البنت خطبت ولا يوجد أي تجهيز. الأقارب يساعدون بشكل محدود. أوصي بتجهيز بالأساسيات فقط وقيمتها ٩٠٠٠ جنيه.",
+      researchNote: "بحث اجتماعي ٢٤/١٠: الجدة هي المعيلة بمعاش ١٨٠٠ جنيه. البنت خطبت ولا يوجد أي تجهيز. الأقارب يساعدون بشكل محدود. أوصي بتجهيز بالأساسيات فقط وقيمتها ٩٠٠٠ جنيه.",
       documents: [{ name: "شهادة-ميلاد.jpg", size: 410000, kind: "img" }, { name: "بحث-اجتماعي.pdf", size: 180000, kind: "pdf" }],
       status: "approved",
       statusHistory: [
-        { at: "2026-11-24T16:10:00+02:00", by: "سارة إبراهيم", to: "under_review", note: "تسجيل الحالة" },
-        { at: "2026-11-26T11:00:00+02:00", by: "منى سيد", to: "approved", note: "تم اعتماد القيمة" }
+        { at: "2026-10-24T16:10:00+02:00", by: "سارة إبراهيم", to: "under_review", note: "تسجيل الحالة" },
+        { at: "2026-10-26T11:00:00+02:00", by: "منى سيد", to: "approved", note: "تم اعتماد القيمة" }
       ]
     },
     {
@@ -565,6 +570,29 @@ window.RIBAT_SEED = {
     { id: "i-7", item: "ماكينة خياطة", qty: 2, unit: "قطعة", location: "مخزن الجمعية", note: "لتدريب الخياطة — مطلوب ٣ كمان", status: "in_stock", updatedAt: "2026-12-02T10:00:00+02:00" }
   ],
 
+  inventoryMoves: [
+    { id: "mv-1", at: "2026-12-07T16:10:00+02:00", by: "u-vol4", byName: "يوسف عادل",
+      itemId: "i-4", itemName: "كرسي متحرك", measure: "قطعة", qty: 1,
+      caseId: "c-1006", caseCode: "RB-2026-0006", caseName: "م. ص. أ.",
+      caseUnit: { sec: "s-serv", unit: "u-zad", sub: "u-zad-osman" },
+      note: "الكرسي المستعمل مناسب لمواصفات التقرير الطبي",
+      status: "pending", decidedBy: "", decidedAt: "", decisionNote: "" }
+  ],
+
+  referrals: [
+    { id: "rf-1", code: "RF-2026-0001", refNo: "RF-2026-0001", at: "2026-12-04T10:20:00+02:00",
+      caseId: "c-1006", caseCode: "RB-2026-0006", caseName: "م. ص. أ.",
+      protocolId: "p-1", protocolName: "معمل المختبر — إمبابة", ptype: "lab",
+      service: "تحاليل دم وكيمياء", note: "بخطاب من إدارة الأبحاث — الرقم المرجعي بيتكتب على الخطاب",
+      status: "accepted", createdBy: "u-staff2", createdByName: "هبة كامل",
+      statusHistory: [
+        { at: "2026-12-04T10:20:00+02:00", by: "هبة كامل", to: "pending", note: "إحالة جديدة" },
+        { at: "2026-12-04T13:05:00+02:00", by: "هبة كامل", to: "accepted", note: "المعمل قبل الإحالة" }
+      ] }
+  ],
+
+  statements: [],
+
   convoys: [
     { id: "v-1", name: "قافلة الخير — إمبابة", date: "2026-12-12", place: "شارع الترعة — إمبابة", status: "planned", notes: "١٢٠ شنطة غذاء + كسوة شتاء", expected: 60, unitId: "u-scout-camp" },
     { id: "v-2", name: "قافلة الشتاء — المنيرة", date: "2026-11-21", place: "المنيرة الغربية", status: "done", notes: "تم توزيع ٨٠ شنطة", expected: 50, unitId: "u-scout-camp" },
@@ -617,7 +645,11 @@ window.RIBAT_SEED = {
       handledBy: "أحمد عبد الرحمن", handledAt: "2026-11-21T12:00:00+02:00", reply: "تم إصدار الخطاب وتسليمه من المقر." },
     { id: "rq-2", type: "حجز قاعة/مقر", userId: "u-member2", userName: "نادية فؤاد", title: "حجز قاعة لاجتماع لجنة الماليات",
       note: "الخميس القادم من ٥ لـ ٧ مساءً، ٨ أفراد.", status: "approved", at: "2026-12-06T09:30:00+02:00",
+      hallDate: "2026-12-17", hallFrom: "17:00", hallTo: "19:00",
       handledBy: "أحمد عبد الرحمن", handledAt: "2026-12-06T15:00:00+02:00", reply: "القاعة محجوزة — إدارة المقر أكدت." },
+    { id: "rq-5", type: "حجز قاعة/مقر", userId: "u-member1", userName: "مصطفى الشريف", title: "حجز قاعة لورشة المتطوعين",
+      note: "نفس القاعة — ورشة تدريب من ٦ لـ ٨ مساءً.", status: "pending", at: "2026-12-07T18:00:00+02:00",
+      hallDate: "2026-12-17", hallFrom: "18:00", hallTo: "20:00", handledBy: "", handledAt: "", reply: "" },
     { id: "rq-3", type: "مشاركة في نشاط", userId: "u-member1", userName: "مصطفى الشريف", title: "المشاركة في قافلة ١٢ ديسمبر",
       note: "أقدر أشارك بالتوزيع من ٩ص لـ ٢م.", status: "pending", at: "2026-12-07T20:10:00+02:00",
       handledBy: "", handledAt: "", reply: "" },
@@ -726,7 +758,7 @@ window.RIBAT_SEED = {
 
   function normalize(seed) {
     var db = JSON.parse(JSON.stringify(seed));
-    ['users', 'cases', 'donations', 'inventory', 'convoys', 'attendance', 'audit', 'donors', 'protocols', 'requests', 'archive'].forEach(function (k) {
+    ['users', 'cases', 'donations', 'inventory', 'inventoryMoves', 'convoys', 'attendance', 'audit', 'donors', 'protocols', 'requests', 'archive', 'referrals', 'alerts', 'statements'].forEach(function (k) {
       if (!Array.isArray(db[k])) db[k] = [];
     });
     if (!db.org) db.org = {};
@@ -739,20 +771,36 @@ window.RIBAT_SEED = {
       if (!u.unit) u.unit = { sec: '', unit: '', sub: '' };
       if (!u.position) u.position = ROLES[u.role] || '';
     });
+    /* كل سجل بيتبع أمانة/إدارة: بتتحدد من اللي سجّله. السجلات القديمة بتترحّل تلقائيًا */
+    var byId = {};
+    db.users.forEach(function (u) { byId[u.id] = u; });
+    function ownerUnit(rec, fallback) {
+      var u = byId[rec.createdBy] || byId[rec.recordedBy];
+      if (u && u.unit && (u.unit.sec || u.unit.unit)) {
+        return { sec: u.unit.sec || '', unit: u.unit.unit || '', sub: u.unit.sub || '' };
+      }
+      return { sec: fallback[0], unit: fallback[1], sub: '' };
+    }
     db.cases.forEach(function (c) {
       if (!c.statusHistory) c.statusHistory = [];
       if (!c.documents) c.documents = [];
       if (!c.btype) c.btype = 'family';
       if (!c.bname) c.bname = c.familyName || '';
+      if (!c.unit || (!c.unit.sec && !c.unit.unit)) c.unit = ownerUnit(c, ['s-tech', 'u-research']);
     });
     db.donations.forEach(function (d) {
       if (!d.statusHistory) d.statusHistory = [];
       if (!d.donorId) d.donorId = null;
+      if (!d.unit || (!d.unit.sec && !d.unit.unit)) {
+        var dc = d.caseId ? db.cases.filter(function (c) { return c.id === d.caseId; })[0] : null;
+        d.unit = (dc && dc.unit) ? { sec: dc.unit.sec || '', unit: dc.unit.unit || '', sub: dc.unit.sub || '' }
+          : ownerUnit(d, ['s-fund', 'u-fin']);
+      }
     });
     db.donors.forEach(function (d) { if (!d.dtype) d.dtype = 'individual'; });
     db.protocols.forEach(function (p) { if (!p.activityIds) p.activityIds = []; if (!p.services) p.services = []; });
     db.requests.forEach(function (r) { if (!r.status) r.status = 'pending'; });
-    db.version = 2;
+    db.version = 3;
     return db;
   }
 
@@ -785,6 +833,76 @@ window.RIBAT_SEED = {
       'archive.export': ['staff']
     };
     return (table[action] || []).indexOf(role) !== -1;
+  }
+
+  /* ---------- صلاحيات الأمانات: الدور + الأمانة/الإدارة ---------- */
+  /* كل عمل إداري بيتحدد بالأمانة اللي السجل تابع لها، والمدير فقط بيشوف الكل.
+     شوية قرارات محتاجة إدارة بعينها مهما كانت الأمانة. */
+  var UNIT_CAPS = {
+    'case.committee': ['u-recv'],      /* قرار الاعتماد/الرفض — لجنة الاستلام والتقييم */
+    'inventory.write': ['u-store'],    /* المخزن — إدارة المخازن */
+    'protocol.create': ['u-res'],      /* البروتوكولات — إدارة الموارد */
+    'request.status': ['u-hq']         /* طلبات الأعضاء — إدارة المقر */
+  };
+
+  function unitOf(actor) {
+    var u = (actor && actor.unit) || {};
+    return { sec: u.sec || '', unit: u.unit || '', sub: u.sub || '' };
+  }
+  function caseUnitOf(actor) {
+    var u = unitOf(actor);
+    return (u.sec || u.unit) ? u : { sec: 's-tech', unit: 'u-research', sub: '' };
+  }
+  function unitsOf(actor) {
+    var u = unitOf(actor);
+    return [u.sec, u.unit, u.sub].filter(Boolean);
+  }
+  function hasUnit(actor, ids) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    var mine = unitsOf(actor);
+    var list = Array.isArray(ids) ? ids : [ids];
+    return list.some(function (id) { return id && mine.indexOf(id) !== -1; });
+  }
+  function capUnit(actor, action) {
+    var ids = UNIT_CAPS[action];
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (!ids || !ids.length) return false;
+    return hasUnit(actor, ids);
+  }
+  function canDecide(actor) { return capUnit(actor, 'case.committee'); }
+  function canInventory(actor) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (actor.role === 'member') return false;
+    return hasUnit(actor, UNIT_CAPS['inventory.write']);
+  }
+  function recUnits(rec) {
+    var u = (rec && rec.unit) || {};
+    return [u.sec, u.unit, u.sub].filter(Boolean);
+  }
+  function inScope(actor, rec) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (!rec) return false;
+    if (rec.createdBy && rec.createdBy === actor.id) return true;
+    if (rec.recordedBy && rec.recordedBy === actor.id) return true;
+    var mine = unitsOf(actor), theirs = recUnits(rec);
+    if (!mine.length || !theirs.length) return false;
+    return theirs.some(function (x) { return mine.indexOf(x) !== -1; });
+  }
+  function requireScope(actor, rec, what) {
+    if (inScope(actor, rec)) return;
+    fail('السجل تابع لأمانة تانية — ' + (what || 'التعديل') + ' مسموح لأمانة السجل أو المدير');
+  }
+  /* الإجراءات المتاحة على الحالة حسب المستخدم — بتستخدمها الواجهة */
+  function nextCaseActions(actor, c) {
+    if (!actor || !c || !can(actor, 'case.status')) return [];
+    if (c._scope && c._scope !== 'full' && c._scope !== 'committee') return [];
+    var flow = (CASE_FLOW[c.status] || []).slice();
+    if (c.status === 'under_review') return canDecide(actor) ? flow : [];
+    return inScope(actor, c) ? flow : [];
   }
 
   function log(db, actor, action, entity, entityId, detail) {
@@ -949,7 +1067,7 @@ window.RIBAT_SEED = {
       req(data.publicSummary, 'الوصف العام مطلوب (يظهر للمتبرعين بدون بيانات شخصية)');
       var c = {
         id: uid('c'), code: nextCode(db, 'cases', 'RB'), createdAt: at,
-        createdBy: actor.id, createdByName: actor.name, btype: btype,
+        createdBy: actor.id, createdByName: actor.name, btype: btype, unit: caseUnitOf(actor),
         bname: String(data.bname || data.familyName || '').trim(),
         bcontact: data.bcontact || '', bphone: data.bphone || data.phone || '', bcount: Number(data.bcount) || 0,
         familyName: data.familyName || data.bname || '', guardian: data.guardian || '', nationalId: data.nationalId || '',
@@ -970,6 +1088,12 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.status')) fail('غير مسموح بتغيير حالة الحالات');
       var c2 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c2) fail('الحالة غير موجودة');
+      var isDecision = c2.status === 'under_review' && (data.status === 'approved' || data.status === 'rejected');
+      if (isDecision) {
+        if (!canDecide(actor)) fail('قرار الاعتماد أو الرفض من اختصاص لجنة الاستلام والتقييم');
+      } else {
+        requireScope(actor, c2, 'تغيير الحالة');
+      }
       var allowed = CASE_FLOW[c2.status] || [];
       if (allowed.indexOf(data.status) === -1) fail('تغيير غير مسموح: من ' + c2.status + ' إلى ' + data.status);
       c2.status = data.status;
@@ -982,6 +1106,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.research')) fail('غير مسموح');
       var c3 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c3) fail('الحالة غير موجودة');
+      requireScope(actor, c3, 'إضافة ملاحظة بحث');
       req(data.note, 'الملاحظة مطلوبة');
       c3.researchNote = (c3.researchNote ? c3.researchNote + '\n\n' : '') + '[' + at.slice(0, 10) + ' — ' + actor.name + '] ' + data.note;
       log(db, actor, 'case.research', 'case', c3.id, 'إضافة ملاحظة بحث اجتماعي');
@@ -993,6 +1118,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.archive')) fail('غير مسموح بأرشفة الحالات');
       var c4 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c4) fail('الحالة غير موجودة');
+      requireScope(actor, c4, 'أرشفة الحالة');
       if (c4.status === 'finished') fail('الحالة منتهية بالفعل');
       c4.status = 'finished';
       c4.statusHistory.push({ at: at, by: actor.name, to: 'finished', note: data.note || 'إنهاء السجل وتجهيزه للأرشيف' });
@@ -1009,6 +1135,7 @@ window.RIBAT_SEED = {
 
     if (op === 'archive.export') {
       if (!can(actor, 'archive.export')) fail('غير مسموح');
+      if (actor.role !== 'admin') fail('تصدير الأرشيف متاح للمدير فقط');
       var rec2 = db.archive.find(function (x) { return x.id === data.id; });
       if (!rec2) fail('سجل الأرشيف غير موجود');
       rec2.exportedAt = at;
@@ -1035,6 +1162,11 @@ window.RIBAT_SEED = {
         status: 'pending',
         statusHistory: [{ at: at, by: actor ? actor.name : 'زائر', to: 'pending', note: 'تسجيل تبرع' }]
       };
+      var _dcase = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+      d.unit = (_dcase && _dcase.unit)
+        ? { sec: _dcase.unit.sec || '', unit: _dcase.unit.unit || '', sub: _dcase.unit.sub || '' }
+        : (actor ? unitOf(actor) : { sec: 's-fund', unit: 'u-fin', sub: '' });
+      if (!d.unit.sec && !d.unit.unit) d.unit = { sec: 's-fund', unit: 'u-fin', sub: '' };
       db.donations.unshift(d);
       if (d.type === 'inkind' && d.status === 'confirmed') addStock(db, d, actor);
       log(db, actor, 'donation.create', 'donation', d.id, 'تبرع ' + d.receiptNo + ' (' + (d.type === 'cash' ? d.amount + ' ج.م' : d.itemName + ' × ' + d.qty) + ')');
@@ -1053,6 +1185,12 @@ window.RIBAT_SEED = {
       if (!can(actor, 'donation.status')) fail('غير مسموح بتأكيد التبرعات');
       var d2 = db.donations.find(function (x) { return x.id === data.id; });
       if (!d2) fail('التبرع غير موجود');
+      if (actor.role !== 'admin') {
+        var _dc2 = d2.caseId ? db.cases.find(function (x) { return x.id === d2.caseId; }) : null;
+        if (!inScope(actor, _dc2 || { unit: d2.unit, recordedBy: d2.recordedBy })) {
+          fail('التبرع تابع لحالة أو أمانة تانية — التأكيد من أمانة الصندوق أو المدير');
+        }
+      }
       var al = DONATION_FLOW[d2.status] || [];
       if (al.indexOf(data.status) === -1) fail('تغيير غير مسموح');
       if (data.status === 'allocated' && data.caseId) d2.caseId = data.caseId;
@@ -1080,6 +1218,7 @@ window.RIBAT_SEED = {
 
     if (op === 'protocol.create') {
       if (!can(actor, 'protocol.create')) fail('غير مسموح بإضافة بروتوكولات');
+      if (!hasUnit(actor, UNIT_CAPS['protocol.create'])) fail('البروتوكولات مسؤولية إدارة الموارد');
       req(data.name, 'اسم الجهة مطلوب');
       req(data.ptype, 'نوع الجهة مطلوب');
       var pr = {
@@ -1096,12 +1235,96 @@ window.RIBAT_SEED = {
       return { ok: true, id: pr.id };
     }
 
+    /* ---------- إحالات البروتوكول: رقم مرجعي مربوط بحالة مستفيد ---------- */
+    if (op === 'referral.create') {
+      if (!capUnit(actor, 'protocol.create')) fail('الإحالات مسؤولية إدارة الموارد');
+      var cseR = db.cases.find(function (x) { return x.id === data.caseId; });
+      if (!cseR) fail('اختار الحالة اللي هتتحال');
+      var prR = db.protocols.find(function (x) { return x.id === data.protocolId; });
+      if (!prR) fail('اختار الجهة/البروتوكول');
+      if (prR.status && prR.status !== 'active') fail('البروتوكول مش ساري');
+      var refCode = nextCode(db, 'referrals', 'RF');
+      var rf = {
+        id: uid('rf'), code: refCode, refNo: refCode, at: at,
+        caseId: cseR.id, caseCode: cseR.code, caseName: cseR.bname || cseR.familyName || '',
+        protocolId: prR.id, protocolName: prR.name, ptype: prR.ptype,
+        service: data.service || '', note: data.note || '',
+        status: 'pending', createdBy: actor.id, createdByName: actor.name,
+        statusHistory: [{ at: at, by: actor.name, to: 'pending', note: 'إحالة جديدة' }]
+      };
+      db.referrals.unshift(rf);
+      log(db, actor, 'referral.create', 'referral', rf.id,
+        'إحالة ' + rf.refNo + ' — ' + cseR.code + ' → ' + prR.name);
+      return { ok: true, id: rf.id, refNo: rf.refNo };
+    }
+
+    if (op === 'referral.status') {
+      if (!capUnit(actor, 'protocol.create')) fail('الإحالات مسؤولية إدارة الموارد');
+      var rf2 = db.referrals.find(function (x) { return x.id === data.id; });
+      if (!rf2) fail('الإحالة غير موجودة');
+      if (['accepted', 'rejected', 'done'].indexOf(data.status) === -1) fail('حالة غير معروفة');
+      if (rf2.status === 'done') fail('الإحالة خلصت');
+      rf2.status = data.status;
+      rf2.statusHistory.push({ at: at, by: actor.name, to: data.status, note: data.note || '' });
+      log(db, actor, 'referral.status', 'referral', rf2.id, rf2.refNo + ' → ' + data.status);
+      return { ok: true, status: rf2.status };
+    }
+
+    /* ---------- بيان/إقرار متبرع برقم مرجعي ---------- */
+    if (op === 'statement.create') {
+      if (actor.role !== 'admin' && (actor.role !== 'staff' || !hasUnit(actor, ['u-fin']))) fail('بيانات المتبرعين مسؤولية إدارة الماليات');
+      var dsel = data.donorId ? (db.donors || []).filter(function (x) { return x.id === data.donorId; })[0] : null;
+      var ph = String(data.donorPhone || (dsel && dsel.phone) || '').replace(/\s/g, '');
+      var nm = String(data.donorName || (dsel && dsel.name) || '');
+      var from = String(data.from || '').slice(0, 10);
+      var to = String(data.to || '').slice(0, 10);
+      var lines = db.donations.filter(function (d) {
+        if (COUNTED.indexOf(d.status) === -1) return false;
+        if (data.donorId && d.donorId === data.donorId) return true;
+        if (ph && String(d.donorPhone || '').replace(/\s/g, '') === ph) return true;
+        if (nm && String(d.donorName || '') === nm) return true;
+        return false;
+      }).filter(function (d) {
+        var day = String(d.at || '').slice(0, 10);
+        if (from && day < from) return false;
+        if (to && day > to) return false;
+        return true;
+      });
+      if (!lines.length) fail('مفيش تبرعات مؤكدة للمتبرع ده في الفترة المختارة');
+      var totalS = lines.reduce(function (sum, d) { return sum + (d.type === 'cash' ? (Number(d.amount) || 0) : 0); }, 0);
+      var codeMap = {};
+      lines.forEach(function (d) {
+        var c = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+        if (c) codeMap[c.code] = true;
+      });
+      var stCode = nextCode(db, 'statements', 'ST');
+      var st = {
+        id: uid('st'), code: stCode, no: stCode, at: at,
+        donorName: lines[0].donorName || '', donorPhone: ph || lines[0].donorPhone || '',
+        from: from, to: to, total: totalS, count: lines.length,
+        caseCodes: Object.keys(codeMap), createdBy: actor.name,
+        lines: lines.map(function (d) {
+          var c = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+          return {
+            receiptNo: d.receiptNo, at: d.at, type: d.type, amount: d.amount,
+            itemName: d.itemName, qty: d.qty, unit: d.unit, channel: d.channel,
+            caseCode: c ? c.code : '', status: d.status
+          };
+        })
+      };
+      db.statements.unshift(st);
+      log(db, actor, 'statement.create', 'statement', st.id,
+        'بيان متبرع ' + st.no + ' — ' + st.donorName + ' — ' + st.count + ' تبرع');
+      return { ok: true, statement: st };
+    }
+
     if (op === 'request.create') {
       if (!can(actor, 'request.create')) fail('غير مسموح');
       req(data.type, 'نوع الطلب مطلوب');
       req(data.title, 'عنوان الطلب مطلوب');
       var rq = {
         id: uid('rq'), type: data.type, userId: actor.id, userName: actor.name,
+        unit: unitOf(actor),
         title: String(data.title).trim(), note: data.note || '', status: 'pending', at: at,
         handledBy: '', handledAt: '', reply: ''
       };
@@ -1114,6 +1337,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'request.status')) fail('غير مسموح');
       var rq2 = db.requests.find(function (x) { return x.id === data.id; });
       if (!rq2) fail('الطلب غير موجود');
+      if (!capUnit(actor, 'request.status') && !inScope(actor, rq2)) fail('الطلبات مسؤولية إدارة المقر');
       if (['pending', 'approved', 'rejected', 'done'].indexOf(data.status) === -1) fail('حالة غير معروفة');
       rq2.status = data.status;
       rq2.handledBy = actor.name;
@@ -1124,7 +1348,7 @@ window.RIBAT_SEED = {
     }
 
     if (op === 'inventory.add') {
-      if (!can(actor, 'inventory.write')) fail('غير مسموح بتعديل المخزن');
+      if (!canInventory(actor)) fail('المخزن مسؤولية إدارة المخازن');
       req(data.item, 'اسم الصنف مطلوب');
       var it = db.inventory.find(function (x) { return x.item === data.item && x.unit === (data.unit || 'قطعة'); });
       if (it) { it.qty = Number(it.qty) + Number(data.qty || 0); it.updatedAt = at; }
@@ -1138,7 +1362,7 @@ window.RIBAT_SEED = {
     }
 
     if (op === 'inventory.adjust') {
-      if (!can(actor, 'inventory.write')) fail('غير مسموح بتعديل المخزن');
+      if (!canInventory(actor)) fail('المخزن مسؤولية إدارة المخازن');
       var it2 = db.inventory.find(function (x) { return x.id === data.id; });
       if (!it2) fail('الصنف غير موجود');
       var q = Number(data.qty);
@@ -1147,6 +1371,53 @@ window.RIBAT_SEED = {
       if (data.note) it2.note = data.note;
       log(db, actor, 'inventory.adjust', 'inventory', it2.id, it2.item + ' → ' + q + ' ' + it2.unit);
       return { ok: true };
+    }
+
+    /* ---------- صرف من المخزن: حركة مربوطة بحالة، والقرار للجنة الاستلام ---------- */
+    if (op === 'inventory.issue') {
+      if (!canInventory(actor)) fail('الصرف من المخزن مسؤولية إدارة المخازن');
+      var it3 = db.inventory.find(function (x) { return x.id === data.itemId; });
+      if (!it3) fail('الصنف غير موجود في المخزن');
+      var q3 = Number(data.qty);
+      if (!q3 || q3 <= 0) fail('الكمية لازم تكون أكبر من صفر');
+      if (q3 > Number(it3.qty)) fail('الكمية المتاحة في المخزن ' + it3.qty + ' ' + it3.unit + ' بس');
+      var cse = db.cases.find(function (x) { return x.id === data.caseId; });
+      if (!cse) fail('اختار الحالة اللي هيتم الصرف لها');
+      if (['approved', 'funded'].indexOf(cse.status) === -1) fail('الصرف متاح للحالات المعتمدة أو المكتملة التمويل فقط');
+      var mv = {
+        id: uid('mv'), at: at, by: actor.id, byName: actor.name,
+        itemId: it3.id, itemName: it3.item, measure: it3.unit, qty: q3,
+        caseId: cse.id, caseCode: cse.code, caseName: cse.bname || cse.familyName || '',
+        caseUnit: cse.unit || null, note: data.note || '',
+        status: 'pending', decidedBy: '', decidedAt: '', decisionNote: ''
+      };
+      db.inventoryMoves.unshift(mv);
+      log(db, actor, 'inventory.issue', 'inventory', mv.id,
+        'طلب صرف ' + q3 + ' ' + it3.unit + ' من ' + it3.item + ' للحالة ' + cse.code + ' — بانتظار قرار اللجنة');
+      return { ok: true, id: mv.id };
+    }
+
+    if (op === 'inventory.decide') {
+      if (!canDecide(actor)) fail('قرار الصرف من اختصاص لجنة الاستلام والتقييم');
+      var mv2 = db.inventoryMoves.find(function (x) { return x.id === data.id; });
+      if (!mv2) fail('حركة الصرف غير موجودة');
+      if (mv2.status !== 'pending') fail('اتقرر في الحركة دي بالفعل');
+      if (data.decision === 'approved') {
+        var it4 = db.inventory.find(function (x) { return x.id === mv2.itemId; });
+        if (!it4) fail('الصنف مابقاش في المخزن');
+        if (Number(it4.qty) < Number(mv2.qty)) fail('الكمية المتاحة أقل من المطلوب (' + it4.qty + ' ' + it4.unit + ')');
+        it4.qty = Number(it4.qty) - Number(mv2.qty);
+        it4.status = it4.qty > 0 ? 'in_stock' : 'out_of_stock';
+        it4.updatedAt = at;
+        mv2.status = 'approved';
+      } else if (data.decision === 'rejected') {
+        mv2.status = 'rejected';
+      } else fail('قرار غير معروف');
+      mv2.decidedBy = actor.name; mv2.decidedAt = at; mv2.decisionNote = data.note || '';
+      log(db, actor, 'inventory.decide', 'inventory', mv2.id,
+        'قرار اللجنة: ' + (mv2.status === 'approved' ? 'موافقة وصرف ' : 'رفض صرف ') + mv2.qty + ' ' + mv2.measure +
+        ' من ' + mv2.itemName + ' للحالة ' + mv2.caseCode);
+      return { ok: true, status: mv2.status };
     }
 
     if (op === 'convoy.create') {
@@ -1222,6 +1493,87 @@ window.RIBAT_SEED = {
       });
   }
 
+  /* ---------- التنبيهات: محسوبة من البيانات نفسها كل مرة ---------- */
+  function lastStatusAt(c) {
+    var h = (c.statusHistory || []);
+    return h.length ? h[h.length - 1].at : c.createdAt;
+  }
+  function daysSince(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function daysLeft(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    return Math.ceil((d.getTime() - Date.now()) / 86400000);
+  }
+  function hm(s) {
+    var m = String(s || '').match(/^(\d{1,2}):(\d{2})$/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  }
+  function alerts(db) {
+    var out = [];
+
+    /* ١) تجديد العضوية */
+    (db.users || []).forEach(function (u) {
+      if (u.role !== 'member' || u.status !== 'active' || !u.membershipUntil) return;
+      var left = daysLeft(u.membershipUntil);
+      if (left === null || left > 30) return;
+      out.push({
+        id: 'al-m-' + u.id, kind: 'membership', severity: left < 0 ? 'high' : 'medium',
+        title: (left < 0 ? 'عضوية منتهية — ' : 'عضوية قربت تنتهي — ') + u.name,
+        detail: (left < 0 ? 'انتهت من ' + Math.abs(left) + ' يوم' : 'فاضل ' + left + ' يوم') + ' (' + String(u.membershipUntil).slice(0, 10) + ')',
+        refId: u.id, date: u.membershipUntil, unit: u.unit || null
+      });
+    });
+
+    /* ٢) تعارض حجز القاعة */
+    var halls = (db.requests || []).filter(function (r) {
+      return r.type === 'حجز قاعة/مقر' && ['pending', 'approved'].indexOf(r.status) !== -1 && r.hallDate;
+    });
+    for (var i = 0; i < halls.length; i++) {
+      for (var j = i + 1; j < halls.length; j++) {
+        var a = halls[i], b = halls[j];
+        if (a.hallDate !== b.hallDate) continue;
+        var af = hm(a.hallFrom), at2 = hm(a.hallTo), bf = hm(b.hallFrom), bt = hm(b.hallTo);
+        if (af === null || at2 === null || bf === null || bt === null) continue;
+        if (af >= bt || bf >= at2) continue;
+        out.push({
+          id: 'al-h-' + a.id + '-' + b.id, kind: 'hall', severity: 'high',
+          title: 'تعارض حجز قاعة — ' + a.hallDate,
+          detail: a.title + ' (' + a.hallFrom + '–' + a.hallTo + ') × ' + b.title + ' (' + b.hallFrom + '–' + b.hallTo + ')',
+          refId: a.id, refId2: b.id, date: a.hallDate, unit: null
+        });
+      }
+    }
+
+    /* ٣) حالات متعطلة */
+    (db.cases || []).forEach(function (c) {
+      if (['under_review', 'approved', 'funded'].indexOf(c.status) === -1) return;
+      var base = c.status === 'under_review' ? c.createdAt : lastStatusAt(c);
+      var d = daysSince(base);
+      if (d === null) return;
+      var limit = c.status === 'under_review' ? 7 : (c.status === 'approved' ? 30 : 21);
+      if (d < limit) return;
+      var why = c.status === 'under_review' ? 'قيد المراجعة' : (c.status === 'approved' ? 'معتمدة من غير ما تكتمل تمويلها' : 'مكتملة التمويل من غير إغلاق');
+      out.push({
+        id: 'al-c-' + c.id, kind: 'case', severity: d > limit * 2 ? 'high' : 'medium',
+        title: 'حالة متعطلة — ' + c.code,
+        detail: why + ' من ' + d + ' يوم (' + String(base).slice(0, 10) + ')',
+        refId: c.id, date: base, unit: c.unit || null
+      });
+    });
+
+    var rank = { high: 0, medium: 1, low: 2 };
+    return out.sort(function (x, y) {
+      if (rank[x.severity] !== rank[y.severity]) return rank[x.severity] - rank[y.severity];
+      return String(x.date) < String(y.date) ? -1 : 1;
+    });
+  }
+
   function stats(db) {
     var cash = db.donations.filter(function (d) { return d.type === 'cash' && COUNTED.indexOf(d.status) !== -1; })
       .reduce(function (s, d) { return s + (Number(d.amount) || 0); }, 0);
@@ -1254,7 +1606,11 @@ window.RIBAT_SEED = {
     publicUser: publicUser, apply: apply, caseCollected: caseCollected, trackDonation: trackDonation,
     publicCases: publicCases, stats: stats, structure: structure, secOf: secOf,
     unitsFlat: unitsFlat, unitById: unitById, unitPath: unitPath, donorTotal: donorTotal,
-    archiveSnapshot: archiveSnapshot
+    archiveSnapshot: archiveSnapshot,
+    alerts: alerts, lastStatusAt: lastStatusAt,
+    UNIT_CAPS: UNIT_CAPS, unitOf: unitOf, caseUnitOf: caseUnitOf, unitsOf: unitsOf, hasUnit: hasUnit,
+    capUnit: capUnit, canDecide: canDecide, canInventory: canInventory, inScope: inScope,
+    nextCaseActions: nextCaseActions
   };
 });
 
@@ -1634,7 +1990,11 @@ var App = (function () {
     }
     if (path.indexOf('#/a') === 0) {
       if (!S.user) { location.hash = '#/login'; return; }
-      if (S.user.role === 'volunteer') { location.hash = '#/v'; return; }
+      if (S.user.role === 'volunteer') {
+        // أمين المخزن المتطوع بيدخل صفحة المخزن بس
+        if (Ops.hasUnit(S.user, Ops.UNIT_CAPS['inventory.write']) && path.indexOf('#/a/inventory') === 0) return Views.admin(h);
+        location.hash = '#/v'; return;
+      }
       if (S.user.role === 'member') { location.hash = '#/m'; return; }
       return Views.admin(h);
     }
@@ -2035,6 +2395,8 @@ window.Views = window.Views || {};
       '<span class="ico">' + App.icon('gift') + '</span><span style="text-align:right">تسجيل تبرع استلمته<br><small style="font-weight:500;color:#4A5A52">نقدي أو عيني — وإيصال فوري</small></span></button>' +
       '<button class="btn sec" style="justify-content:flex-start;padding:15px" onclick="location.hash=\'#/v/convoy\'">' +
       '<span class="ico">' + App.icon('truck') + '</span><span style="text-align:right">حضور قافلة<br><small style="font-weight:500;color:#4A5A52">سجّل حضورك في القافلة القادمة</small></span></button>' +
+      (RibatOps.hasUnit(me(), 'u-store') ? '<button class="btn sec" style="justify-content:flex-start;padding:15px" onclick="location.hash=\'#/a/inventory\'">' +
+        '<span class="ico">' + App.icon('box') + '</span><span style="text-align:right">المخزن<br><small style="font-weight:500;color:#4A5A52">صرف أصناف للحالات بعد قرار اللجنة</small></span></button>' : '') +
       '</div>' +
 
       (upcoming ? '<div class="card" style="margin-top:12px">' +
@@ -2426,7 +2788,8 @@ window.Views = window.Views || {};
     if (sub === 'users') return usersPage();
     if (sub === 'reports') return reportsPage();
     if (sub === 'audit') return auditPage();
-    if (['more', 'structure', 'team', 'donors', 'beneficiaries', 'protocols', 'requests', 'archive'].indexOf(sub) !== -1 && window.Views.adminOrg) {
+    if (sub === 'alerts') return alertsPage();
+    if (['more', 'structure', 'team', 'donors', 'beneficiaries', 'protocols', 'referrals', 'statements', 'requests', 'archive'].indexOf(sub) !== -1 && window.Views.adminOrg) {
       return window.Views.adminOrg(hash);
     }
     return dashboard();
@@ -2478,6 +2841,9 @@ window.Views = window.Views || {};
         '<div class="muted">' + App.date(soon.date) + ' — ' + esc(soon.place) + ' — حضور ' +
         db.attendance.filter(function (a) { return a.convoyId === soon.id; }).length + '</div></div>' : '') +
 
+      ((D().alerts || []).length ? '<div class="card" style="border-color:#F0C36D;background:#FFF9EC" onclick="location.hash=\'#/a/alerts\'">' +
+        '<div class="row between"><b style="font-size:13.5px">تنبيهات</b><span class="chip amber">' + D().alerts.length + '</span></div>' +
+        '<div class="muted" style="margin-top:4px">' + esc(D().alerts.slice(0, 2).map(function (a) { return a.title; }).join(' — ')) + '</div></div>' : '') +
       '<div class="section-title">روابط سريعة</div>' +
       '<div class="grid2">' +
       '<button class="btn sec sm" style="padding:12px" onclick="location.hash=\'#/a/inventory\'">المخزن</button>' +
@@ -2488,6 +2854,33 @@ window.Views = window.Views || {};
       '<button class="btn ghost sm" style="padding:12px" onclick="App.Store.logout()">خروج</button>' +
       '</div>',
       { nav: 'admin', topbar: { label: 'خروج', onClick: function () { App.Store.logout(); } } }
+    );
+  }
+
+  /* ================= التنبيهات ================= */
+  var ALERT_KINDS = { case: 'حالات متعطلة', hall: 'تعارض حجز القاعة', membership: 'تجديد العضوية' };
+  function alertsPage() {
+    var list = D().alerts || [];
+    var groups = ['case', 'hall', 'membership'].map(function (k) {
+      var items = list.filter(function (a) { return a.kind === k; });
+      var cards = items.map(function (a) {
+        var go = a.kind === 'case' ? '#/a/case/' + a.refId
+          : a.kind === 'hall' ? '#/a/requests' : '#/a/team';
+        return '<div class="card tight" onclick="location.hash=\'' + go + '\'">' +
+          '<div class="row between"><b style="font-size:13px">' + esc(a.title) + '</b>' +
+          '<span class="chip ' + (a.severity === 'high' ? 'red' : 'amber') + '">' + (a.severity === 'high' ? 'مهم' : 'متابعة') + '</span></div>' +
+          '<div class="muted">' + esc(a.detail) + '</div></div>';
+      }).join('');
+      return '<div class="section-title">' + ALERT_KINDS[k] + ' <small>' + items.length + '</small></div>' +
+        (cards || '<div class="empty">مفيش تنبيهات هنا</div>');
+    }).join('');
+
+    App.view(
+      App.backBtn('#/a') +
+      '<h2 class="page-title">التنبيهات</h2>' +
+      '<p class="page-sub">حاجات محتاجة انتباه دلوقتي: عضويات، تعارض حجز القاعة، حالات واقفة.</p>' +
+      (list.length ? groups : '<div class="empty">مفيش تنبيهات دلوقتي</div>'),
+      { nav: 'admin' }
     );
   }
 
@@ -2507,8 +2900,9 @@ window.Views = window.Views || {};
       var pct = Math.min(100, Math.round((got / c.needAmount) * 100));
       return '<div class="card" onclick="location.hash=\'#/a/case/' + c.id + '\'">' +
         '<div class="row between"><span class="chip gray">' + esc(c.code) + '</span>' + App.chip('case', c.status) + '</div>' +
-        '<div style="font-weight:800;margin:6px 0 2px">' + esc(c.familyName) + ' — ' + esc(c.needType) + '</div>' +
-        '<div class="muted">' + esc(c.area) + ' — ' + c.familySize + ' أفراد — ' + esc(c.guardian || '') + '</div>' +
+        '<div style="font-weight:800;margin:6px 0 2px">' + esc(c.familyName || c.bname || c.title || c.code) + ' — ' + esc(c.needType) + '</div>' +
+        '<div class="muted">' + esc(c.area || '') + (c.familySize ? ' — ' + c.familySize + ' أفراد' : '') + (c.guardian ? ' — ' + esc(c.guardian) : '') + '</div>' +
+        '<div class="muted" style="font-size:11px">' + esc(RibatOps.unitPath(D(), c.unit).label) + (c._scope && c._scope !== 'full' ? ' — قراءة فقط' : '') + '</div>' +
         '<div class="bar ' + (pct >= 100 ? '' : 'amber') + '"><i style="width:' + pct + '%"></i></div>' +
         '<div class="row between"><span class="muted">' + money(got) + ' من ' + money(c.needAmount) + '</span>' +
         '<span class="muted">' + pct + '%</span></div>' +
@@ -2534,12 +2928,25 @@ window.Views = window.Views || {};
     var got = RibatOps.caseCollected(D(), c.id);
     var pct = Math.min(100, Math.round((got / c.needAmount) * 100));
     var dons = D().donations.filter(function (d) { return d.caseId === c.id; });
-    var flow = (RibatOps.CASE_FLOW[c.status] || []);
+    var scope = c._scope || 'full';
+    var full = scope === 'full' || scope === 'committee';
+    var unitLabel = RibatOps.unitPath(D(), c.unit).label;
+    var flow = RibatOps.nextCaseActions(App.user, c);
     var actions = flow.map(function (s) {
       var label = { approved: 'اعتماد ونشر للمتبرعين', rejected: 'رفض الحالة', funded: 'تعليم كمكتملة التمويل', closed: 'إغلاق الحالة', under_review: 'إرجاع للمراجعة' }[s] || s;
       var cls = s === 'rejected' ? 'danger' : (s === 'approved' || s === 'closed' ? 'sec' : 'ghost');
       return '<button class="btn ' + cls + ' xs" onclick="App.__caseStatus(\'' + c.id + '\',\'' + s + '\')">' + label + '</button>';
     }).join('');
+
+    var scopeCard = '';
+    if (scope === 'committee') {
+      scopeCard = '<div class="card" style="border-color:#BFD9CB;background:#F2F9F5"><b style="font-size:13px">قرار لجنة الاستلام والتقييم</b>' +
+        '<div class="muted" style="margin-top:4px;font-size:12px;line-height:1.7">الحالة مسجلة في ' + esc(unitLabel) + ' — القرار عندك: اعتماد أو رفض.</div></div>';
+    } else if (!full) {
+      scopeCard = '<div class="card" style="border-color:#F0C36D;background:#FFF9EC"><b style="font-size:13px">قراءة فقط — أمانة تانية</b>' +
+        '<div class="muted" style="margin-top:4px;font-size:12px;line-height:1.7">الحالة دي تابعة لـ ' + esc(unitLabel) +
+        '. بيانات الأسرة والمستندات مخفية عنك، والتعديل مسموح لأمانة السجل أو المدير.</div></div>';
+    }
 
     var docs = (c.documents || []).map(function (doc, i) {
       return '<div class="row between" style="border:1px solid #E3E9E5;border-radius:10px;padding:8px;margin-bottom:6px">' +
@@ -2561,18 +2968,7 @@ window.Views = window.Views || {};
         '<div>' + App.chip('donation', d.status) + '</div></div>';
     }).join('') || '<div class="muted">لا توجد تبرعات مرتبطة</div>';
 
-    App.view(
-      App.backBtn('#/a/cases') +
-      '<div class="row between"><h2 class="page-title" style="margin:0">' + esc(c.code) + '</h2>' + App.chip('case', c.status) + '</div>' +
-      '<p class="page-sub">' + esc(c.needType) + ' — ' + esc(c.area) + ' — سُجلت ' + App.date(c.createdAt) + '</p>' +
-
-      '<div class="card">' +
-      '<div class="bar ' + (pct >= 100 ? '' : 'amber') + '"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="row between"><b>' + money(got) + '</b><span class="muted">من ' + money(c.needAmount) + ' — ' + pct + '%</span></div>' +
-      '</div>' +
-
-      (actions ? '<div class="card"><b style="font-size:13.5px;display:block;margin-bottom:8px">إجراءات</b><div class="row" style="flex-wrap:wrap;gap:6px">' + actions + '</div></div>' : '') +
-
+    var sensitive = full ? (
       '<div class="card">' +
       '<div class="section-title" style="margin-top:0">بيانات الأسرة <small>سرية</small></div>' +
       '<div class="row between"><span class="muted">رب الأسرة</span><b>' + esc(c.familyName) + '</b></div>' +
@@ -2583,16 +2979,29 @@ window.Views = window.Views || {};
       '<div class="divider"></div><div class="row between"><span class="muted">عدد الأفراد</span><b>' + c.familySize + '</b></div>' +
       '<div class="divider"></div><div class="row between"><span class="muted">الدخل الشهري</span><b>' + money(c.monthlyIncome) + '</b></div>' +
       '</div>' +
-
       '<div class="card"><div class="section-title" style="margin-top:0">البحث الاجتماعي</div>' +
       '<p class="muted" style="white-space:pre-wrap;margin:0;line-height:1.8">' + esc(c.researchNote || 'لا توجد ملاحظات') + '</p>' +
       '<button class="btn ghost sm" style="margin-top:10px" onclick="App.__addNote(\'' + c.id + '\')">إضافة ملاحظة</button>' +
       '</div>' +
+      '<div class="card"><div class="section-title" style="margin-top:0">المستندات <small>' + (c.documents || []).length + '</small></div>' + docs + '</div>'
+    ) : '';
 
+    App.view(
+      App.backBtn('#/a/cases') +
+      '<div class="row between"><h2 class="page-title" style="margin:0">' + esc(c.code) + '</h2>' + App.chip('case', c.status) + '</div>' +
+      '<p class="page-sub">' + esc(c.needType) + (c.area ? ' — ' + esc(c.area) : '') + ' — سُجلت ' + App.date(c.createdAt) + '</p>' +
+      '<p class="page-sub" style="margin-top:-6px">' + esc(unitLabel) + '</p>' +
+
+      '<div class="card">' +
+      '<div class="bar ' + (pct >= 100 ? '' : 'amber') + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="row between"><b>' + money(got) + '</b><span class="muted">من ' + money(c.needAmount) + ' — ' + pct + '%</span></div>' +
+      '</div>' +
+
+      scopeCard +
+      (actions ? '<div class="card"><b style="font-size:13.5px;display:block;margin-bottom:8px">إجراءات</b><div class="row" style="flex-wrap:wrap;gap:6px">' + actions + '</div></div>' : '') +
+      sensitive +
       '<div class="card"><div class="section-title" style="margin-top:0">الوصف المنشور للمتبرعين</div>' +
       '<p style="margin:0;line-height:1.8">' + esc(c.publicSummary) + '</p></div>' +
-
-      '<div class="card"><div class="section-title" style="margin-top:0">المستندات <small>' + (c.documents || []).length + '</small></div>' + docs + '</div>' +
       '<div class="card"><div class="section-title" style="margin-top:0">التبرعات المرتبطة <small>' + dons.length + '</small></div>' + donRows + '</div>' +
       '<div class="card"><div class="section-title" style="margin-top:0">سجل الحالة</div><div class="timeline">' + hist + '</div></div>',
       { nav: 'admin' }
@@ -2671,8 +3080,21 @@ window.Views = window.Views || {};
   }
 
   /* ================= المخزن ================= */
+  var MOVE_LABELS = {
+    pending: ['بانتظار قرار اللجنة', 'amber'],
+    approved: ['تم الصرف', 'green'],
+    rejected: ['مرفوض', 'red']
+  };
+
   function inventoryPage() {
     var items = D().inventory;
+    var moves = D().inventoryMoves || [];
+    var caps = D().myCaps || {};
+    var me = App.user || {};
+    var canStore = caps.inventory === true || me.role === 'admin';
+    var canDecide = caps.committee === true || me.role === 'admin';
+    var pending = moves.filter(function (m) { return m.status === 'pending'; });
+
     var rows = items.map(function (i) {
       return '<div class="card tight">' +
         '<div class="row between"><b style="font-size:14px">' + esc(i.item) + '</b>' + App.chip('inventory', i.status) + '</div>' +
@@ -2683,9 +3105,53 @@ window.Views = window.Views || {};
         '<span class="muted" style="font-size:11px">آخر تحديث ' + App.date(i.updatedAt) + '</span>' +
         '</div></div>';
     }).join('');
+
+    var moveRows = moves.map(function (m) {
+      var lab = MOVE_LABELS[m.status] || [m.status, 'gray'];
+      var btns = '';
+      if (m.status === 'pending' && canDecide) {
+        btns = '<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">' +
+          '<button class="btn sec sm" onclick="App.__decideMove(\'' + m.id + '\',\'approved\')">موافقة وصرف</button>' +
+          '<button class="btn danger sm" onclick="App.__decideMove(\'' + m.id + '\',\'rejected\')">رفض</button>' +
+          '</div>';
+      }
+      return '<div class="card tight">' +
+        '<div class="row between"><b style="font-size:13.5px">' + m.qty + ' ' + esc(m.measure) + ' — ' + esc(m.itemName) + '</b>' +
+        '<span class="chip ' + lab[1] + '">' + lab[0] + '</span></div>' +
+        '<div class="muted">للحالة ' + esc(m.caseCode) + (m.caseName ? ' — ' + esc(m.caseName) : '') + '</div>' +
+        '<div class="muted" style="font-size:11.5px">طلبها ' + esc(m.byName) + ' — ' + App.dateTime(m.at) + '</div>' +
+        (m.note ? '<div class="muted" style="font-size:11.5px">' + esc(m.note) + '</div>' : '') +
+        (m.decidedBy ? '<div class="muted" style="font-size:11.5px">قرار: ' + esc(m.decidedBy) + ' — ' + App.dateTime(m.decidedAt) + (m.decisionNote ? ' — ' + esc(m.decisionNote) : '') + '</div>' : '') +
+        btns + '</div>';
+    }).join('') || '<div class="empty">مفيش حركات صرف</div>';
+
+    var issueForm = '';
+    if (canStore) {
+      var avail = items.filter(function (i) { return Number(i.qty) > 0; });
+      var cases = D().cases.filter(function (c) { return ['approved', 'funded'].indexOf(c.status) !== -1; });
+      if (avail.length && cases.length) {
+        issueForm = '<form id="issueForm" class="card">' +
+          '<div class="section-title" style="margin-top:0">صرف لحالة <small>بيتحول لقرار اللجنة</small></div>' +
+          '<div class="field"><label>الصنف</label><select class="input" name="itemId">' +
+          avail.map(function (i) { return '<option value="' + i.id + '">' + esc(i.item) + ' — متاح ' + i.qty + ' ' + esc(i.unit) + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label>الحالة</label><select class="input" name="caseId">' +
+          cases.map(function (c) { return '<option value="' + c.id + '">' + esc(c.code) + ' — ' + esc(c.needType || '') + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="grid2"><div class="field"><label>الكمية</label><input class="input" name="qty" type="number" inputmode="numeric" min="1" placeholder="1"></div>' +
+          '<div class="field"><label>ملاحظة</label><input class="input" name="note" placeholder="اختياري"></div></div>' +
+          '<button class="btn" type="submit">طلب صرف</button>' +
+          '</form>';
+      }
+    }
+
     App.view(
       '<h2 class="page-title">المخزن</h2>' +
-      '<p class="page-sub">الموجودات من التبرعات العينية، ومحتاج إيه.</p>' +
+      '<p class="page-sub">الموجودات من التبرعات العينية، والصرف بيتنفذ بعد قرار لجنة الاستلام والتقييم.</p>' +
+      (pending.length && canDecide ? '<div class="card" style="border-color:#F0C36D;background:#FFF9EC"><b style="font-size:13px">في ' + pending.length + ' حركة صرف بانتظار قرارك</b></div>' : '') +
+      issueForm +
+      '<div class="section-title">حركات الصرف <small>' + moves.length + '</small></div>' +
+      moveRows +
       '<form id="invForm" class="card">' +
       '<div class="section-title" style="margin-top:0">إضافة صنف</div>' +
       '<div class="grid2"><div class="field"><label>الصنف</label><input class="input" name="item" placeholder="بطاطين"></div>' +
@@ -2706,12 +3172,27 @@ window.Views = window.Views || {};
       App.toast('تمت الإضافة');
       inventoryPage();
     }));
+    var ifo = document.getElementById('issueForm');
+    if (ifo) ifo.addEventListener('submit', App.guard(async function (e) {
+      e.preventDefault();
+      var f = e.target;
+      await App.Store.mutate('inventory.issue', { itemId: f.itemId.value, caseId: f.caseId.value, qty: f.qty.value, note: f.note.value });
+      App.toast('تم إرسال طلب الصرف للجنة');
+      inventoryPage();
+    }));
     window.App.__adjInv = App.guard(async function (id) {
       var it = D().inventory.find(function (x) { return x.id === id; });
       var q = prompt('الكمية الجديدة لـ ' + it.item + ':', it.qty);
       if (q === null) return;
       await App.Store.mutate('inventory.adjust', { id: id, qty: q });
       App.toast('تم التعديل');
+      inventoryPage();
+    });
+    window.App.__decideMove = App.guard(async function (id, decision) {
+      var note = '';
+      if (decision === 'rejected') note = prompt('سبب الرفض (اختياري):') || '';
+      await App.Store.mutate('inventory.decide', { id: id, decision: decision, note: note });
+      App.toast(decision === 'approved' ? 'تمت الموافقة والصرف من المخزن' : 'تم رفض الحركة');
       inventoryPage();
     });
   }
@@ -3234,6 +3715,8 @@ window.Views = window.Views || {};
     if (sub === 'donors') return donorsPage();
     if (sub === 'beneficiaries') return beneficiariesPage();
     if (sub === 'protocols') return protocolsPage();
+    if (sub === 'referrals') return referralsPage();
+    if (sub === 'statements') return statementsPage();
     if (sub === 'requests') return adminRequestsPage();
     if (sub === 'archive') return archivePage();
     return morePage();
@@ -3248,6 +3731,9 @@ window.Views = window.Views || {};
       { h: '#/a/beneficiaries', t: 'المستفيدون', s: 'أسر، تدريبات، جمعيات، حالات فردية', i: 'list' },
       { h: '#/a/donors', t: 'المتبرعون', s: st.donorsCount + ' متبرع (منهم ' + st.donorsInst + ' مؤسسة/شركة)', i: 'gift' },
       { h: '#/a/protocols', t: 'الموارد والبروتوكولات', s: st.protocolsActive + ' بروتوكول ساري — معامل، مراكز، جمعيات، شركات', i: 'link' },
+      { h: '#/a/alerts', t: 'التنبيهات', s: (D().alerts || []).length + ' تنبيه — عضويات، تعارض حجز، حالات واقفة', i: 'alert' },
+      { h: '#/a/referrals', t: 'إحالات البروتوكول', s: (D().referrals || []).length + ' إحالة — كل واحدة برقم مرجعي مربوط بحالة', i: 'doc' },
+      { h: '#/a/statements', t: 'بيانات المتبرعين', s: 'بيان/إقرار تبرعات برقم مرجعي', i: 'gift' },
       { h: '#/a/requests', t: 'طلبات الأعضاء', s: st.requestsOpen ? st.requestsOpen + ' طلب بانتظار الرد' : 'مفيش طلبات معلقة', i: 'doc' },
       { h: '#/a/archive', t: 'الأرشيف والتصدير', s: st.archiveReady ? st.archiveReady + ' سجل جاهز للتصدير' : 'السجلات المنتهية', i: 'archive' },
       { h: '#/a/convoys', t: 'القوافل', s: 'الأنشطة الميدانية', i: 'truck' },
@@ -3265,6 +3751,156 @@ window.Views = window.Views || {};
       }).join('') + '</div>',
       { nav: 'admin' }
     );
+  }
+
+
+  /* ---------- إحالات البروتوكول ---------- */
+  var REF_LABELS = {
+    pending: ['بانتظار رد الجهة', 'amber'],
+    accepted: ['الجهة قبلت', 'green'],
+    rejected: ['مرفوضة', 'red'],
+    done: ['تمت الخدمة', 'gray']
+  };
+  function referralsPage() {
+    var db = D();
+    var list = (db.referrals || []).slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    var caps = db.myCaps || {};
+    var canRef = caps.protocols === true || me().role === 'admin';
+    var rows = list.map(function (r) {
+      var lab = REF_LABELS[r.status] || [r.status, 'gray'];
+      var btns = '';
+      if (canRef && r.status !== 'done') {
+        btns = '<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">' +
+          (r.status === 'pending' ? '<button class="btn sec sm" onclick="App.__refStatus(\'' + r.id + '\',\'accepted\')">الجهة قبلت</button>' +
+            '<button class="btn danger sm" onclick="App.__refStatus(\'' + r.id + '\',\'rejected\')">رفض</button>' : '') +
+          '<button class="btn ghost sm" onclick="App.__refStatus(\'' + r.id + '\',\'done\')">تمت الخدمة</button></div>';
+      }
+      return '<div class="card tight">' +
+        '<div class="row between"><span class="chip gray">' + esc(r.refNo) + '</span>' +
+        '<span class="chip ' + lab[1] + '">' + lab[0] + '</span></div>' +
+        '<div style="font-weight:800;margin:6px 0 2px">' + esc(r.protocolName) + '</div>' +
+        '<div class="muted">الحالة ' + esc(r.caseCode) + (r.caseName ? ' — ' + esc(r.caseName) : '') + '</div>' +
+        (r.service ? '<div class="muted">' + esc(r.service) + '</div>' : '') +
+        '<div class="muted" style="font-size:11.5px">' + App.dateTime(r.at) + ' — ' + esc(r.createdByName) + '</div>' +
+        (r.note ? '<div class="muted" style="font-size:11.5px">' + esc(r.note) + '</div>' : '') +
+        btns + '</div>';
+    }).join('') || '<div class="empty">مفيش إحالات لسه</div>';
+
+    var form = '';
+    if (canRef) {
+      var cases = db.cases.filter(function (c) { return ['approved', 'funded', 'closed'].indexOf(c.status) !== -1; });
+      var prots = (db.protocols || []).filter(function (p) { return !p.status || p.status === 'active'; });
+      if (cases.length && prots.length) {
+        form = '<form id="refForm" class="card">' +
+          '<div class="section-title" style="margin-top:0">إحالة جديدة <small>برقم مرجعي</small></div>' +
+          '<div class="field"><label>الحالة</label><select class="input" name="caseId">' +
+          cases.map(function (c) { return '<option value="' + c.id + '">' + esc(c.code) + ' — ' + esc(c.needType || '') + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label>الجهة</label><select class="input" name="protocolId">' +
+          prots.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' — ' + esc(Ops.PTYPES[p.ptype] || '') + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label>الخدمة</label><input class="input" name="service" placeholder="تحاليل دم وكيمياء"></div>' +
+          '<div class="field"><label>ملاحظة</label><input class="input" name="note" placeholder="اختياري"></div>' +
+          '<button class="btn" type="submit">إصدار إحالة</button></form>';
+      }
+    }
+
+    App.view(
+      App.backBtn('#/a/more') +
+      '<h2 class="page-title">إحالات البروتوكول</h2>' +
+      '<p class="page-sub">إحالة مستفيد لجهة متعاقدة، برقم مرجعي بيتكتب على الخطاب ويرجع له.</p>' +
+      form + '<div class="section-title">الإحالات <small>' + list.length + '</small></div>' + rows,
+      { nav: 'admin' }
+    );
+    var f = document.getElementById('refForm');
+    if (f) f.addEventListener('submit', App.guard(async function (e) {
+      e.preventDefault();
+      var x = e.target;
+      var r = await App.Store.mutate('referral.create', {
+        caseId: x.caseId.value, protocolId: x.protocolId.value, service: x.service.value, note: x.note.value
+      });
+      App.toast('تم إصدار إحالة ' + (r && r.refNo ? r.refNo : ''));
+      referralsPage();
+    }));
+    window.App.__refStatus = App.guard(async function (id, status) {
+      var note = status === 'rejected' ? (prompt('سبب الرفض (اختياري):') || '') : '';
+      await App.Store.mutate('referral.status', { id: id, status: status, note: note });
+      App.toast('تم التحديث');
+      referralsPage();
+    });
+  }
+
+  /* ---------- بيانات المتبرعين ---------- */
+  function statementsPage() {
+    var db = D();
+    var donors = (db.donors || []).slice();
+    var stmts = (db.statements || []).slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    var rows = stmts.map(function (s) {
+      return '<div class="card tight">' +
+        '<div class="row between"><span class="chip gray">' + esc(s.no) + '</span>' +
+        '<b style="font-size:13px">' + money(s.total) + '</b></div>' +
+        '<div class="muted">' + esc(s.donorName) + (s.donorPhone ? ' — ' + esc(s.donorPhone) : '') + '</div>' +
+        '<div class="muted" style="font-size:11.5px">' + s.count + ' تبرع — ' + App.date(s.at) +
+        (s.caseCodes && s.caseCodes.length ? ' — حالات: ' + esc(s.caseCodes.join('، ')) : '') + '</div>' +
+        '<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">' +
+        '<button class="btn ghost sm" onclick="App.__viewStmt(\'' + s.id + '\')">عرض</button>' +
+        '<button class="btn ghost sm" onclick="App.__dlStmt(\'' + s.id + '\')">تحميل</button>' +
+        '</div></div>';
+    }).join('') || '<div class="empty">مفيش بيانات صادرة</div>';
+
+    App.view(
+      App.backBtn('#/a/more') +
+      '<h2 class="page-title">بيانات المتبرعين</h2>' +
+      '<p class="page-sub">بيان رسمي بتبرعات متبرع، برقم مرجعي، ويوضح الحالات اللي اتوجهت لها التبرعات.</p>' +
+      '<form id="stmtForm" class="card">' +
+      '<div class="section-title" style="margin-top:0">بيان جديد</div>' +
+      '<div class="field"><label>المتبرع</label><select class="input" name="donorId">' +
+      donors.map(function (d) { return '<option value="' + d.id + '">' + esc(d.name) + (d.phone ? ' — ' + esc(d.phone) : '') + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="grid2"><div class="field"><label>من تاريخ</label><input class="input" name="from" type="date"></div>' +
+      '<div class="field"><label>إلى تاريخ</label><input class="input" name="to" type="date"></div></div>' +
+      '<button class="btn" type="submit">إصدار البيان</button></form>' +
+      '<div class="section-title">البيانات الصادرة <small>' + stmts.length + '</small></div>' + rows,
+      { nav: 'admin' }
+    );
+    var f = document.getElementById('stmtForm');
+    if (f) f.addEventListener('submit', App.guard(async function (e) {
+      e.preventDefault();
+      var x = e.target;
+      var r = await App.Store.mutate('statement.create', { donorId: x.donorId.value, from: x.from.value, to: x.to.value });
+      var st = r && r.statement;
+      if (st) { App.toast('تم إصدار بيان ' + st.no); statementsPage(); App.__viewStmt(st.id); }
+    }));
+    function stmtHtml(s) {
+      var org = (db.org || {});
+      var rowsH = (s.lines || []).map(function (l) {
+        return '<tr><td>' + esc(l.receiptNo) + '</td><td>' + App.date(l.at) + '</td>' +
+          '<td>' + (l.type === 'cash' ? money(l.amount) : esc(l.itemName) + ' × ' + l.qty) + '</td>' +
+          '<td>' + esc(l.caseCode || 'تبرع عام') + '</td></tr>';
+      }).join('');
+      return '<div style="font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:24px;max-width:720px;margin:auto">' +
+        '<h2 style="margin:0 0 2px">' + esc(org.name || 'جمعية رباط') + '</h2>' +
+        '<div style="color:#555;font-size:12px">' + esc(org.reg || '') + ' — ' + esc(org.place || '') + '</div>' +
+        '<hr><h3 style="margin:8px 0">بيان تبرعات — رقم ' + esc(s.no) + '</h3>' +
+        '<p style="font-size:13px">المتبرع: <b>' + esc(s.donorName) + '</b>' + (s.donorPhone ? ' — ' + esc(s.donorPhone) : '') + '<br>' +
+        'تاريخ الإصدار: ' + App.date(s.at) + (s.from || s.to ? ' — الفترة: ' + (s.from || 'البداية') + ' إلى ' + (s.to || 'النهاردة') : '') + '</p>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:12.5px">' +
+        '<tr style="background:#F2F9F5"><th style="text-align:right;padding:6px">الإيصال</th><th style="text-align:right;padding:6px">التاريخ</th>' +
+        '<th style="text-align:right;padding:6px">القيمة</th><th style="text-align:right;padding:6px">الحالة</th></tr>' + rowsH + '</table>' +
+        '<p style="margin-top:12px">إجمالي التبرعات النقدية: <b>' + money(s.total) + '</b> — عدد التبرعات: ' + s.count +
+        (s.caseCodes && s.caseCodes.length ? '<br>الحالات المستفيدة: ' + esc(s.caseCodes.join('، ')) : '') + '</p>' +
+        '<p style="color:#777;font-size:11px;margin-top:18px">نسخة تجريبية للعرض — بيانات وهمية فقط.</p></div>';
+    }
+    window.App.__viewStmt = App.guard(async function (id) {
+      var s = (D().statements || []).find(function (x) { return x.id === id; });
+      if (!s) return;
+      App.modal('<div class="section-title" style="margin-top:0">بيان ' + esc(s.no) + '</div>' + stmtHtml(s));
+    });
+    window.App.__dlStmt = App.guard(async function (id) {
+      var s = (D().statements || []).find(function (x) { return x.id === id; });
+      if (!s) return;
+      App.download('statement-' + s.no + '.html', '<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>' + s.no + '</title>' + stmtHtml(s) + '</html>', 'text/html;charset=utf-8');
+    });
   }
 
   /* ---------- الهيكل التنظيمي ---------- */

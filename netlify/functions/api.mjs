@@ -60,10 +60,15 @@ window.RIBAT_SEED = {
       skill: "تسويق وجمع تبرعات", availability: "طوال الأسبوع", status: "active", createdAt: "2026-04-11T09:00:00+02:00", createdBy: "seed" },
     { id: "u-member1", name: "مصطفى الشريف", phone: "01000000008", role: "member", pin: "3333",
       position: "عضو جمعية عمومية", unit: { sec: "s-gen", unit: "u-vol", sub: "" }, task: "متابعة أنشطة التطوع وحضور الاجتماعات",
-      skill: "", availability: "حسب الظروف", status: "active", createdAt: "2026-05-20T09:00:00+02:00", createdBy: "seed" },
+      skill: "", availability: "حسب الظروف", status: "active", membershipUntil: "2027-01-05",
+      createdAt: "2026-05-20T09:00:00+02:00", createdBy: "seed" },
     { id: "u-member2", name: "نادية فؤاد", phone: "01000000009", role: "member", pin: "3333",
       position: "عضو مجلس إدارة", unit: { sec: "s-fund", unit: "u-fin", sub: "" }, task: "مراجعة الميزانية والتقارير المالية",
-      skill: "", availability: "حسب الظروف", status: "active", createdAt: "2026-06-02T09:00:00+02:00", createdBy: "seed" }
+      skill: "", availability: "حسب الظروف", status: "active", membershipUntil: "2026-11-20",
+      createdAt: "2026-06-02T09:00:00+02:00", createdBy: "seed" },
+    { id: "u-recv1", name: "خالد منصور", phone: "01000000010", role: "staff", pin: "1111",
+      position: "مقرر لجنة الاستلام والتقييم", unit: { sec: "s-fund", unit: "u-recv", sub: "" }, task: "مراجعة الحالات الواردة وقرار الاعتماد أو الرفض",
+      skill: "تقييم حالات", availability: "السبت–الخميس ١٠ص–٤م", status: "active", createdAt: "2025-11-10T09:00:00+02:00", createdBy: "seed" }
   ],
 
   cases: [
@@ -98,18 +103,18 @@ window.RIBAT_SEED = {
       ]
     },
     {
-      id: "c-1003", code: "RB-2026-0003", btype: "family", createdAt: "2026-11-24T16:10:00+02:00",
+      id: "c-1003", code: "RB-2026-0003", btype: "family", createdAt: "2026-10-24T16:10:00+02:00",
       createdBy: "u-vol2", createdByName: "سارة إبراهيم",
       bname: "ن. أ. س.", familyName: "ن. أ. س.", guardian: "يتيمة — تحت رعاية الجدة", nationalId: "30101010109876", phone: "01099990003",
       address: "شارع الوحدة — إمبابة", area: "إمبابة", familySize: 3, monthlyIncome: 1800,
       needType: "تجهيز عروسة", needAmount: 9000, urgency: "متوسط",
       publicSummary: "فتاة يتيمة في سن الزواج تعيش مع جدتها بمعاش صغير. تحتاج مساعدة في تجهيز الزواج (أجهزة منزلية أساسية ومفروشات) ولا تملك أي دخل.",
-      researchNote: "بحث اجتماعي ٢٤/١١: الجدة هي المعيلة بمعاش ١٨٠٠ جنيه. البنت خطبت ولا يوجد أي تجهيز. الأقارب يساعدون بشكل محدود. أوصي بتجهيز بالأساسيات فقط وقيمتها ٩٠٠٠ جنيه.",
+      researchNote: "بحث اجتماعي ٢٤/١٠: الجدة هي المعيلة بمعاش ١٨٠٠ جنيه. البنت خطبت ولا يوجد أي تجهيز. الأقارب يساعدون بشكل محدود. أوصي بتجهيز بالأساسيات فقط وقيمتها ٩٠٠٠ جنيه.",
       documents: [{ name: "شهادة-ميلاد.jpg", size: 410000, kind: "img" }, { name: "بحث-اجتماعي.pdf", size: 180000, kind: "pdf" }],
       status: "approved",
       statusHistory: [
-        { at: "2026-11-24T16:10:00+02:00", by: "سارة إبراهيم", to: "under_review", note: "تسجيل الحالة" },
-        { at: "2026-11-26T11:00:00+02:00", by: "منى سيد", to: "approved", note: "تم اعتماد القيمة" }
+        { at: "2026-10-24T16:10:00+02:00", by: "سارة إبراهيم", to: "under_review", note: "تسجيل الحالة" },
+        { at: "2026-10-26T11:00:00+02:00", by: "منى سيد", to: "approved", note: "تم اعتماد القيمة" }
       ]
     },
     {
@@ -266,6 +271,29 @@ window.RIBAT_SEED = {
     { id: "i-7", item: "ماكينة خياطة", qty: 2, unit: "قطعة", location: "مخزن الجمعية", note: "لتدريب الخياطة — مطلوب ٣ كمان", status: "in_stock", updatedAt: "2026-12-02T10:00:00+02:00" }
   ],
 
+  inventoryMoves: [
+    { id: "mv-1", at: "2026-12-07T16:10:00+02:00", by: "u-vol4", byName: "يوسف عادل",
+      itemId: "i-4", itemName: "كرسي متحرك", measure: "قطعة", qty: 1,
+      caseId: "c-1006", caseCode: "RB-2026-0006", caseName: "م. ص. أ.",
+      caseUnit: { sec: "s-serv", unit: "u-zad", sub: "u-zad-osman" },
+      note: "الكرسي المستعمل مناسب لمواصفات التقرير الطبي",
+      status: "pending", decidedBy: "", decidedAt: "", decisionNote: "" }
+  ],
+
+  referrals: [
+    { id: "rf-1", code: "RF-2026-0001", refNo: "RF-2026-0001", at: "2026-12-04T10:20:00+02:00",
+      caseId: "c-1006", caseCode: "RB-2026-0006", caseName: "م. ص. أ.",
+      protocolId: "p-1", protocolName: "معمل المختبر — إمبابة", ptype: "lab",
+      service: "تحاليل دم وكيمياء", note: "بخطاب من إدارة الأبحاث — الرقم المرجعي بيتكتب على الخطاب",
+      status: "accepted", createdBy: "u-staff2", createdByName: "هبة كامل",
+      statusHistory: [
+        { at: "2026-12-04T10:20:00+02:00", by: "هبة كامل", to: "pending", note: "إحالة جديدة" },
+        { at: "2026-12-04T13:05:00+02:00", by: "هبة كامل", to: "accepted", note: "المعمل قبل الإحالة" }
+      ] }
+  ],
+
+  statements: [],
+
   convoys: [
     { id: "v-1", name: "قافلة الخير — إمبابة", date: "2026-12-12", place: "شارع الترعة — إمبابة", status: "planned", notes: "١٢٠ شنطة غذاء + كسوة شتاء", expected: 60, unitId: "u-scout-camp" },
     { id: "v-2", name: "قافلة الشتاء — المنيرة", date: "2026-11-21", place: "المنيرة الغربية", status: "done", notes: "تم توزيع ٨٠ شنطة", expected: 50, unitId: "u-scout-camp" },
@@ -318,7 +346,11 @@ window.RIBAT_SEED = {
       handledBy: "أحمد عبد الرحمن", handledAt: "2026-11-21T12:00:00+02:00", reply: "تم إصدار الخطاب وتسليمه من المقر." },
     { id: "rq-2", type: "حجز قاعة/مقر", userId: "u-member2", userName: "نادية فؤاد", title: "حجز قاعة لاجتماع لجنة الماليات",
       note: "الخميس القادم من ٥ لـ ٧ مساءً، ٨ أفراد.", status: "approved", at: "2026-12-06T09:30:00+02:00",
+      hallDate: "2026-12-17", hallFrom: "17:00", hallTo: "19:00",
       handledBy: "أحمد عبد الرحمن", handledAt: "2026-12-06T15:00:00+02:00", reply: "القاعة محجوزة — إدارة المقر أكدت." },
+    { id: "rq-5", type: "حجز قاعة/مقر", userId: "u-member1", userName: "مصطفى الشريف", title: "حجز قاعة لورشة المتطوعين",
+      note: "نفس القاعة — ورشة تدريب من ٦ لـ ٨ مساءً.", status: "pending", at: "2026-12-07T18:00:00+02:00",
+      hallDate: "2026-12-17", hallFrom: "18:00", hallTo: "20:00", handledBy: "", handledAt: "", reply: "" },
     { id: "rq-3", type: "مشاركة في نشاط", userId: "u-member1", userName: "مصطفى الشريف", title: "المشاركة في قافلة ١٢ ديسمبر",
       note: "أقدر أشارك بالتوزيع من ٩ص لـ ٢م.", status: "pending", at: "2026-12-07T20:10:00+02:00",
       handledBy: "", handledAt: "", reply: "" },
@@ -427,7 +459,7 @@ window.RIBAT_SEED = {
 
   function normalize(seed) {
     var db = JSON.parse(JSON.stringify(seed));
-    ['users', 'cases', 'donations', 'inventory', 'convoys', 'attendance', 'audit', 'donors', 'protocols', 'requests', 'archive'].forEach(function (k) {
+    ['users', 'cases', 'donations', 'inventory', 'inventoryMoves', 'convoys', 'attendance', 'audit', 'donors', 'protocols', 'requests', 'archive', 'referrals', 'alerts', 'statements'].forEach(function (k) {
       if (!Array.isArray(db[k])) db[k] = [];
     });
     if (!db.org) db.org = {};
@@ -440,20 +472,36 @@ window.RIBAT_SEED = {
       if (!u.unit) u.unit = { sec: '', unit: '', sub: '' };
       if (!u.position) u.position = ROLES[u.role] || '';
     });
+    /* كل سجل بيتبع أمانة/إدارة: بتتحدد من اللي سجّله. السجلات القديمة بتترحّل تلقائيًا */
+    var byId = {};
+    db.users.forEach(function (u) { byId[u.id] = u; });
+    function ownerUnit(rec, fallback) {
+      var u = byId[rec.createdBy] || byId[rec.recordedBy];
+      if (u && u.unit && (u.unit.sec || u.unit.unit)) {
+        return { sec: u.unit.sec || '', unit: u.unit.unit || '', sub: u.unit.sub || '' };
+      }
+      return { sec: fallback[0], unit: fallback[1], sub: '' };
+    }
     db.cases.forEach(function (c) {
       if (!c.statusHistory) c.statusHistory = [];
       if (!c.documents) c.documents = [];
       if (!c.btype) c.btype = 'family';
       if (!c.bname) c.bname = c.familyName || '';
+      if (!c.unit || (!c.unit.sec && !c.unit.unit)) c.unit = ownerUnit(c, ['s-tech', 'u-research']);
     });
     db.donations.forEach(function (d) {
       if (!d.statusHistory) d.statusHistory = [];
       if (!d.donorId) d.donorId = null;
+      if (!d.unit || (!d.unit.sec && !d.unit.unit)) {
+        var dc = d.caseId ? db.cases.filter(function (c) { return c.id === d.caseId; })[0] : null;
+        d.unit = (dc && dc.unit) ? { sec: dc.unit.sec || '', unit: dc.unit.unit || '', sub: dc.unit.sub || '' }
+          : ownerUnit(d, ['s-fund', 'u-fin']);
+      }
     });
     db.donors.forEach(function (d) { if (!d.dtype) d.dtype = 'individual'; });
     db.protocols.forEach(function (p) { if (!p.activityIds) p.activityIds = []; if (!p.services) p.services = []; });
     db.requests.forEach(function (r) { if (!r.status) r.status = 'pending'; });
-    db.version = 2;
+    db.version = 3;
     return db;
   }
 
@@ -486,6 +534,76 @@ window.RIBAT_SEED = {
       'archive.export': ['staff']
     };
     return (table[action] || []).indexOf(role) !== -1;
+  }
+
+  /* ---------- صلاحيات الأمانات: الدور + الأمانة/الإدارة ---------- */
+  /* كل عمل إداري بيتحدد بالأمانة اللي السجل تابع لها، والمدير فقط بيشوف الكل.
+     شوية قرارات محتاجة إدارة بعينها مهما كانت الأمانة. */
+  var UNIT_CAPS = {
+    'case.committee': ['u-recv'],      /* قرار الاعتماد/الرفض — لجنة الاستلام والتقييم */
+    'inventory.write': ['u-store'],    /* المخزن — إدارة المخازن */
+    'protocol.create': ['u-res'],      /* البروتوكولات — إدارة الموارد */
+    'request.status': ['u-hq']         /* طلبات الأعضاء — إدارة المقر */
+  };
+
+  function unitOf(actor) {
+    var u = (actor && actor.unit) || {};
+    return { sec: u.sec || '', unit: u.unit || '', sub: u.sub || '' };
+  }
+  function caseUnitOf(actor) {
+    var u = unitOf(actor);
+    return (u.sec || u.unit) ? u : { sec: 's-tech', unit: 'u-research', sub: '' };
+  }
+  function unitsOf(actor) {
+    var u = unitOf(actor);
+    return [u.sec, u.unit, u.sub].filter(Boolean);
+  }
+  function hasUnit(actor, ids) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    var mine = unitsOf(actor);
+    var list = Array.isArray(ids) ? ids : [ids];
+    return list.some(function (id) { return id && mine.indexOf(id) !== -1; });
+  }
+  function capUnit(actor, action) {
+    var ids = UNIT_CAPS[action];
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (!ids || !ids.length) return false;
+    return hasUnit(actor, ids);
+  }
+  function canDecide(actor) { return capUnit(actor, 'case.committee'); }
+  function canInventory(actor) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (actor.role === 'member') return false;
+    return hasUnit(actor, UNIT_CAPS['inventory.write']);
+  }
+  function recUnits(rec) {
+    var u = (rec && rec.unit) || {};
+    return [u.sec, u.unit, u.sub].filter(Boolean);
+  }
+  function inScope(actor, rec) {
+    if (!actor) return false;
+    if (actor.role === 'admin') return true;
+    if (!rec) return false;
+    if (rec.createdBy && rec.createdBy === actor.id) return true;
+    if (rec.recordedBy && rec.recordedBy === actor.id) return true;
+    var mine = unitsOf(actor), theirs = recUnits(rec);
+    if (!mine.length || !theirs.length) return false;
+    return theirs.some(function (x) { return mine.indexOf(x) !== -1; });
+  }
+  function requireScope(actor, rec, what) {
+    if (inScope(actor, rec)) return;
+    fail('السجل تابع لأمانة تانية — ' + (what || 'التعديل') + ' مسموح لأمانة السجل أو المدير');
+  }
+  /* الإجراءات المتاحة على الحالة حسب المستخدم — بتستخدمها الواجهة */
+  function nextCaseActions(actor, c) {
+    if (!actor || !c || !can(actor, 'case.status')) return [];
+    if (c._scope && c._scope !== 'full' && c._scope !== 'committee') return [];
+    var flow = (CASE_FLOW[c.status] || []).slice();
+    if (c.status === 'under_review') return canDecide(actor) ? flow : [];
+    return inScope(actor, c) ? flow : [];
   }
 
   function log(db, actor, action, entity, entityId, detail) {
@@ -650,7 +768,7 @@ window.RIBAT_SEED = {
       req(data.publicSummary, 'الوصف العام مطلوب (يظهر للمتبرعين بدون بيانات شخصية)');
       var c = {
         id: uid('c'), code: nextCode(db, 'cases', 'RB'), createdAt: at,
-        createdBy: actor.id, createdByName: actor.name, btype: btype,
+        createdBy: actor.id, createdByName: actor.name, btype: btype, unit: caseUnitOf(actor),
         bname: String(data.bname || data.familyName || '').trim(),
         bcontact: data.bcontact || '', bphone: data.bphone || data.phone || '', bcount: Number(data.bcount) || 0,
         familyName: data.familyName || data.bname || '', guardian: data.guardian || '', nationalId: data.nationalId || '',
@@ -671,6 +789,12 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.status')) fail('غير مسموح بتغيير حالة الحالات');
       var c2 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c2) fail('الحالة غير موجودة');
+      var isDecision = c2.status === 'under_review' && (data.status === 'approved' || data.status === 'rejected');
+      if (isDecision) {
+        if (!canDecide(actor)) fail('قرار الاعتماد أو الرفض من اختصاص لجنة الاستلام والتقييم');
+      } else {
+        requireScope(actor, c2, 'تغيير الحالة');
+      }
       var allowed = CASE_FLOW[c2.status] || [];
       if (allowed.indexOf(data.status) === -1) fail('تغيير غير مسموح: من ' + c2.status + ' إلى ' + data.status);
       c2.status = data.status;
@@ -683,6 +807,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.research')) fail('غير مسموح');
       var c3 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c3) fail('الحالة غير موجودة');
+      requireScope(actor, c3, 'إضافة ملاحظة بحث');
       req(data.note, 'الملاحظة مطلوبة');
       c3.researchNote = (c3.researchNote ? c3.researchNote + '\n\n' : '') + '[' + at.slice(0, 10) + ' — ' + actor.name + '] ' + data.note;
       log(db, actor, 'case.research', 'case', c3.id, 'إضافة ملاحظة بحث اجتماعي');
@@ -694,6 +819,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'case.archive')) fail('غير مسموح بأرشفة الحالات');
       var c4 = db.cases.find(function (x) { return x.id === data.id; });
       if (!c4) fail('الحالة غير موجودة');
+      requireScope(actor, c4, 'أرشفة الحالة');
       if (c4.status === 'finished') fail('الحالة منتهية بالفعل');
       c4.status = 'finished';
       c4.statusHistory.push({ at: at, by: actor.name, to: 'finished', note: data.note || 'إنهاء السجل وتجهيزه للأرشيف' });
@@ -710,6 +836,7 @@ window.RIBAT_SEED = {
 
     if (op === 'archive.export') {
       if (!can(actor, 'archive.export')) fail('غير مسموح');
+      if (actor.role !== 'admin') fail('تصدير الأرشيف متاح للمدير فقط');
       var rec2 = db.archive.find(function (x) { return x.id === data.id; });
       if (!rec2) fail('سجل الأرشيف غير موجود');
       rec2.exportedAt = at;
@@ -736,6 +863,11 @@ window.RIBAT_SEED = {
         status: 'pending',
         statusHistory: [{ at: at, by: actor ? actor.name : 'زائر', to: 'pending', note: 'تسجيل تبرع' }]
       };
+      var _dcase = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+      d.unit = (_dcase && _dcase.unit)
+        ? { sec: _dcase.unit.sec || '', unit: _dcase.unit.unit || '', sub: _dcase.unit.sub || '' }
+        : (actor ? unitOf(actor) : { sec: 's-fund', unit: 'u-fin', sub: '' });
+      if (!d.unit.sec && !d.unit.unit) d.unit = { sec: 's-fund', unit: 'u-fin', sub: '' };
       db.donations.unshift(d);
       if (d.type === 'inkind' && d.status === 'confirmed') addStock(db, d, actor);
       log(db, actor, 'donation.create', 'donation', d.id, 'تبرع ' + d.receiptNo + ' (' + (d.type === 'cash' ? d.amount + ' ج.م' : d.itemName + ' × ' + d.qty) + ')');
@@ -754,6 +886,12 @@ window.RIBAT_SEED = {
       if (!can(actor, 'donation.status')) fail('غير مسموح بتأكيد التبرعات');
       var d2 = db.donations.find(function (x) { return x.id === data.id; });
       if (!d2) fail('التبرع غير موجود');
+      if (actor.role !== 'admin') {
+        var _dc2 = d2.caseId ? db.cases.find(function (x) { return x.id === d2.caseId; }) : null;
+        if (!inScope(actor, _dc2 || { unit: d2.unit, recordedBy: d2.recordedBy })) {
+          fail('التبرع تابع لحالة أو أمانة تانية — التأكيد من أمانة الصندوق أو المدير');
+        }
+      }
       var al = DONATION_FLOW[d2.status] || [];
       if (al.indexOf(data.status) === -1) fail('تغيير غير مسموح');
       if (data.status === 'allocated' && data.caseId) d2.caseId = data.caseId;
@@ -781,6 +919,7 @@ window.RIBAT_SEED = {
 
     if (op === 'protocol.create') {
       if (!can(actor, 'protocol.create')) fail('غير مسموح بإضافة بروتوكولات');
+      if (!hasUnit(actor, UNIT_CAPS['protocol.create'])) fail('البروتوكولات مسؤولية إدارة الموارد');
       req(data.name, 'اسم الجهة مطلوب');
       req(data.ptype, 'نوع الجهة مطلوب');
       var pr = {
@@ -797,12 +936,96 @@ window.RIBAT_SEED = {
       return { ok: true, id: pr.id };
     }
 
+    /* ---------- إحالات البروتوكول: رقم مرجعي مربوط بحالة مستفيد ---------- */
+    if (op === 'referral.create') {
+      if (!capUnit(actor, 'protocol.create')) fail('الإحالات مسؤولية إدارة الموارد');
+      var cseR = db.cases.find(function (x) { return x.id === data.caseId; });
+      if (!cseR) fail('اختار الحالة اللي هتتحال');
+      var prR = db.protocols.find(function (x) { return x.id === data.protocolId; });
+      if (!prR) fail('اختار الجهة/البروتوكول');
+      if (prR.status && prR.status !== 'active') fail('البروتوكول مش ساري');
+      var refCode = nextCode(db, 'referrals', 'RF');
+      var rf = {
+        id: uid('rf'), code: refCode, refNo: refCode, at: at,
+        caseId: cseR.id, caseCode: cseR.code, caseName: cseR.bname || cseR.familyName || '',
+        protocolId: prR.id, protocolName: prR.name, ptype: prR.ptype,
+        service: data.service || '', note: data.note || '',
+        status: 'pending', createdBy: actor.id, createdByName: actor.name,
+        statusHistory: [{ at: at, by: actor.name, to: 'pending', note: 'إحالة جديدة' }]
+      };
+      db.referrals.unshift(rf);
+      log(db, actor, 'referral.create', 'referral', rf.id,
+        'إحالة ' + rf.refNo + ' — ' + cseR.code + ' → ' + prR.name);
+      return { ok: true, id: rf.id, refNo: rf.refNo };
+    }
+
+    if (op === 'referral.status') {
+      if (!capUnit(actor, 'protocol.create')) fail('الإحالات مسؤولية إدارة الموارد');
+      var rf2 = db.referrals.find(function (x) { return x.id === data.id; });
+      if (!rf2) fail('الإحالة غير موجودة');
+      if (['accepted', 'rejected', 'done'].indexOf(data.status) === -1) fail('حالة غير معروفة');
+      if (rf2.status === 'done') fail('الإحالة خلصت');
+      rf2.status = data.status;
+      rf2.statusHistory.push({ at: at, by: actor.name, to: data.status, note: data.note || '' });
+      log(db, actor, 'referral.status', 'referral', rf2.id, rf2.refNo + ' → ' + data.status);
+      return { ok: true, status: rf2.status };
+    }
+
+    /* ---------- بيان/إقرار متبرع برقم مرجعي ---------- */
+    if (op === 'statement.create') {
+      if (actor.role !== 'admin' && (actor.role !== 'staff' || !hasUnit(actor, ['u-fin']))) fail('بيانات المتبرعين مسؤولية إدارة الماليات');
+      var dsel = data.donorId ? (db.donors || []).filter(function (x) { return x.id === data.donorId; })[0] : null;
+      var ph = String(data.donorPhone || (dsel && dsel.phone) || '').replace(/\s/g, '');
+      var nm = String(data.donorName || (dsel && dsel.name) || '');
+      var from = String(data.from || '').slice(0, 10);
+      var to = String(data.to || '').slice(0, 10);
+      var lines = db.donations.filter(function (d) {
+        if (COUNTED.indexOf(d.status) === -1) return false;
+        if (data.donorId && d.donorId === data.donorId) return true;
+        if (ph && String(d.donorPhone || '').replace(/\s/g, '') === ph) return true;
+        if (nm && String(d.donorName || '') === nm) return true;
+        return false;
+      }).filter(function (d) {
+        var day = String(d.at || '').slice(0, 10);
+        if (from && day < from) return false;
+        if (to && day > to) return false;
+        return true;
+      });
+      if (!lines.length) fail('مفيش تبرعات مؤكدة للمتبرع ده في الفترة المختارة');
+      var totalS = lines.reduce(function (sum, d) { return sum + (d.type === 'cash' ? (Number(d.amount) || 0) : 0); }, 0);
+      var codeMap = {};
+      lines.forEach(function (d) {
+        var c = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+        if (c) codeMap[c.code] = true;
+      });
+      var stCode = nextCode(db, 'statements', 'ST');
+      var st = {
+        id: uid('st'), code: stCode, no: stCode, at: at,
+        donorName: lines[0].donorName || '', donorPhone: ph || lines[0].donorPhone || '',
+        from: from, to: to, total: totalS, count: lines.length,
+        caseCodes: Object.keys(codeMap), createdBy: actor.name,
+        lines: lines.map(function (d) {
+          var c = d.caseId ? db.cases.find(function (x) { return x.id === d.caseId; }) : null;
+          return {
+            receiptNo: d.receiptNo, at: d.at, type: d.type, amount: d.amount,
+            itemName: d.itemName, qty: d.qty, unit: d.unit, channel: d.channel,
+            caseCode: c ? c.code : '', status: d.status
+          };
+        })
+      };
+      db.statements.unshift(st);
+      log(db, actor, 'statement.create', 'statement', st.id,
+        'بيان متبرع ' + st.no + ' — ' + st.donorName + ' — ' + st.count + ' تبرع');
+      return { ok: true, statement: st };
+    }
+
     if (op === 'request.create') {
       if (!can(actor, 'request.create')) fail('غير مسموح');
       req(data.type, 'نوع الطلب مطلوب');
       req(data.title, 'عنوان الطلب مطلوب');
       var rq = {
         id: uid('rq'), type: data.type, userId: actor.id, userName: actor.name,
+        unit: unitOf(actor),
         title: String(data.title).trim(), note: data.note || '', status: 'pending', at: at,
         handledBy: '', handledAt: '', reply: ''
       };
@@ -815,6 +1038,7 @@ window.RIBAT_SEED = {
       if (!can(actor, 'request.status')) fail('غير مسموح');
       var rq2 = db.requests.find(function (x) { return x.id === data.id; });
       if (!rq2) fail('الطلب غير موجود');
+      if (!capUnit(actor, 'request.status') && !inScope(actor, rq2)) fail('الطلبات مسؤولية إدارة المقر');
       if (['pending', 'approved', 'rejected', 'done'].indexOf(data.status) === -1) fail('حالة غير معروفة');
       rq2.status = data.status;
       rq2.handledBy = actor.name;
@@ -825,7 +1049,7 @@ window.RIBAT_SEED = {
     }
 
     if (op === 'inventory.add') {
-      if (!can(actor, 'inventory.write')) fail('غير مسموح بتعديل المخزن');
+      if (!canInventory(actor)) fail('المخزن مسؤولية إدارة المخازن');
       req(data.item, 'اسم الصنف مطلوب');
       var it = db.inventory.find(function (x) { return x.item === data.item && x.unit === (data.unit || 'قطعة'); });
       if (it) { it.qty = Number(it.qty) + Number(data.qty || 0); it.updatedAt = at; }
@@ -839,7 +1063,7 @@ window.RIBAT_SEED = {
     }
 
     if (op === 'inventory.adjust') {
-      if (!can(actor, 'inventory.write')) fail('غير مسموح بتعديل المخزن');
+      if (!canInventory(actor)) fail('المخزن مسؤولية إدارة المخازن');
       var it2 = db.inventory.find(function (x) { return x.id === data.id; });
       if (!it2) fail('الصنف غير موجود');
       var q = Number(data.qty);
@@ -848,6 +1072,53 @@ window.RIBAT_SEED = {
       if (data.note) it2.note = data.note;
       log(db, actor, 'inventory.adjust', 'inventory', it2.id, it2.item + ' → ' + q + ' ' + it2.unit);
       return { ok: true };
+    }
+
+    /* ---------- صرف من المخزن: حركة مربوطة بحالة، والقرار للجنة الاستلام ---------- */
+    if (op === 'inventory.issue') {
+      if (!canInventory(actor)) fail('الصرف من المخزن مسؤولية إدارة المخازن');
+      var it3 = db.inventory.find(function (x) { return x.id === data.itemId; });
+      if (!it3) fail('الصنف غير موجود في المخزن');
+      var q3 = Number(data.qty);
+      if (!q3 || q3 <= 0) fail('الكمية لازم تكون أكبر من صفر');
+      if (q3 > Number(it3.qty)) fail('الكمية المتاحة في المخزن ' + it3.qty + ' ' + it3.unit + ' بس');
+      var cse = db.cases.find(function (x) { return x.id === data.caseId; });
+      if (!cse) fail('اختار الحالة اللي هيتم الصرف لها');
+      if (['approved', 'funded'].indexOf(cse.status) === -1) fail('الصرف متاح للحالات المعتمدة أو المكتملة التمويل فقط');
+      var mv = {
+        id: uid('mv'), at: at, by: actor.id, byName: actor.name,
+        itemId: it3.id, itemName: it3.item, measure: it3.unit, qty: q3,
+        caseId: cse.id, caseCode: cse.code, caseName: cse.bname || cse.familyName || '',
+        caseUnit: cse.unit || null, note: data.note || '',
+        status: 'pending', decidedBy: '', decidedAt: '', decisionNote: ''
+      };
+      db.inventoryMoves.unshift(mv);
+      log(db, actor, 'inventory.issue', 'inventory', mv.id,
+        'طلب صرف ' + q3 + ' ' + it3.unit + ' من ' + it3.item + ' للحالة ' + cse.code + ' — بانتظار قرار اللجنة');
+      return { ok: true, id: mv.id };
+    }
+
+    if (op === 'inventory.decide') {
+      if (!canDecide(actor)) fail('قرار الصرف من اختصاص لجنة الاستلام والتقييم');
+      var mv2 = db.inventoryMoves.find(function (x) { return x.id === data.id; });
+      if (!mv2) fail('حركة الصرف غير موجودة');
+      if (mv2.status !== 'pending') fail('اتقرر في الحركة دي بالفعل');
+      if (data.decision === 'approved') {
+        var it4 = db.inventory.find(function (x) { return x.id === mv2.itemId; });
+        if (!it4) fail('الصنف مابقاش في المخزن');
+        if (Number(it4.qty) < Number(mv2.qty)) fail('الكمية المتاحة أقل من المطلوب (' + it4.qty + ' ' + it4.unit + ')');
+        it4.qty = Number(it4.qty) - Number(mv2.qty);
+        it4.status = it4.qty > 0 ? 'in_stock' : 'out_of_stock';
+        it4.updatedAt = at;
+        mv2.status = 'approved';
+      } else if (data.decision === 'rejected') {
+        mv2.status = 'rejected';
+      } else fail('قرار غير معروف');
+      mv2.decidedBy = actor.name; mv2.decidedAt = at; mv2.decisionNote = data.note || '';
+      log(db, actor, 'inventory.decide', 'inventory', mv2.id,
+        'قرار اللجنة: ' + (mv2.status === 'approved' ? 'موافقة وصرف ' : 'رفض صرف ') + mv2.qty + ' ' + mv2.measure +
+        ' من ' + mv2.itemName + ' للحالة ' + mv2.caseCode);
+      return { ok: true, status: mv2.status };
     }
 
     if (op === 'convoy.create') {
@@ -923,6 +1194,87 @@ window.RIBAT_SEED = {
       });
   }
 
+  /* ---------- التنبيهات: محسوبة من البيانات نفسها كل مرة ---------- */
+  function lastStatusAt(c) {
+    var h = (c.statusHistory || []);
+    return h.length ? h[h.length - 1].at : c.createdAt;
+  }
+  function daysSince(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function daysLeft(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    return Math.ceil((d.getTime() - Date.now()) / 86400000);
+  }
+  function hm(s) {
+    var m = String(s || '').match(/^(\d{1,2}):(\d{2})$/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  }
+  function alerts(db) {
+    var out = [];
+
+    /* ١) تجديد العضوية */
+    (db.users || []).forEach(function (u) {
+      if (u.role !== 'member' || u.status !== 'active' || !u.membershipUntil) return;
+      var left = daysLeft(u.membershipUntil);
+      if (left === null || left > 30) return;
+      out.push({
+        id: 'al-m-' + u.id, kind: 'membership', severity: left < 0 ? 'high' : 'medium',
+        title: (left < 0 ? 'عضوية منتهية — ' : 'عضوية قربت تنتهي — ') + u.name,
+        detail: (left < 0 ? 'انتهت من ' + Math.abs(left) + ' يوم' : 'فاضل ' + left + ' يوم') + ' (' + String(u.membershipUntil).slice(0, 10) + ')',
+        refId: u.id, date: u.membershipUntil, unit: u.unit || null
+      });
+    });
+
+    /* ٢) تعارض حجز القاعة */
+    var halls = (db.requests || []).filter(function (r) {
+      return r.type === 'حجز قاعة/مقر' && ['pending', 'approved'].indexOf(r.status) !== -1 && r.hallDate;
+    });
+    for (var i = 0; i < halls.length; i++) {
+      for (var j = i + 1; j < halls.length; j++) {
+        var a = halls[i], b = halls[j];
+        if (a.hallDate !== b.hallDate) continue;
+        var af = hm(a.hallFrom), at2 = hm(a.hallTo), bf = hm(b.hallFrom), bt = hm(b.hallTo);
+        if (af === null || at2 === null || bf === null || bt === null) continue;
+        if (af >= bt || bf >= at2) continue;
+        out.push({
+          id: 'al-h-' + a.id + '-' + b.id, kind: 'hall', severity: 'high',
+          title: 'تعارض حجز قاعة — ' + a.hallDate,
+          detail: a.title + ' (' + a.hallFrom + '–' + a.hallTo + ') × ' + b.title + ' (' + b.hallFrom + '–' + b.hallTo + ')',
+          refId: a.id, refId2: b.id, date: a.hallDate, unit: null
+        });
+      }
+    }
+
+    /* ٣) حالات متعطلة */
+    (db.cases || []).forEach(function (c) {
+      if (['under_review', 'approved', 'funded'].indexOf(c.status) === -1) return;
+      var base = c.status === 'under_review' ? c.createdAt : lastStatusAt(c);
+      var d = daysSince(base);
+      if (d === null) return;
+      var limit = c.status === 'under_review' ? 7 : (c.status === 'approved' ? 30 : 21);
+      if (d < limit) return;
+      var why = c.status === 'under_review' ? 'قيد المراجعة' : (c.status === 'approved' ? 'معتمدة من غير ما تكتمل تمويلها' : 'مكتملة التمويل من غير إغلاق');
+      out.push({
+        id: 'al-c-' + c.id, kind: 'case', severity: d > limit * 2 ? 'high' : 'medium',
+        title: 'حالة متعطلة — ' + c.code,
+        detail: why + ' من ' + d + ' يوم (' + String(base).slice(0, 10) + ')',
+        refId: c.id, date: base, unit: c.unit || null
+      });
+    });
+
+    var rank = { high: 0, medium: 1, low: 2 };
+    return out.sort(function (x, y) {
+      if (rank[x.severity] !== rank[y.severity]) return rank[x.severity] - rank[y.severity];
+      return String(x.date) < String(y.date) ? -1 : 1;
+    });
+  }
+
   function stats(db) {
     var cash = db.donations.filter(function (d) { return d.type === 'cash' && COUNTED.indexOf(d.status) !== -1; })
       .reduce(function (s, d) { return s + (Number(d.amount) || 0); }, 0);
@@ -955,7 +1307,11 @@ window.RIBAT_SEED = {
     publicUser: publicUser, apply: apply, caseCollected: caseCollected, trackDonation: trackDonation,
     publicCases: publicCases, stats: stats, structure: structure, secOf: secOf,
     unitsFlat: unitsFlat, unitById: unitById, unitPath: unitPath, donorTotal: donorTotal,
-    archiveSnapshot: archiveSnapshot
+    archiveSnapshot: archiveSnapshot,
+    alerts: alerts, lastStatusAt: lastStatusAt,
+    UNIT_CAPS: UNIT_CAPS, unitOf: unitOf, caseUnitOf: caseUnitOf, unitsOf: unitsOf, hasUnit: hasUnit,
+    capUnit: capUnit, canDecide: canDecide, canInventory: canInventory, inScope: inScope,
+    nextCaseActions: nextCaseActions
   };
 });
 
@@ -1051,7 +1407,8 @@ function publicCase(c, Ops, db) {
 /* ---------- فلترة البيانات حسب الدور والقسم ---------- */
 function filterDb(db, actor, Ops) {
   const role = actor.role;
-  const myUnits = unitsOf(actor);
+  const myUnits = Ops.unitsOf(actor);
+  const isCommittee = role !== 'admin' && Ops.hasUnit(actor, 'u-recv');
   const out = {};
 
   // المستخدمون: للجميع بيانات العرض فقط، والأكواد لا تخرج أبدًا
@@ -1062,11 +1419,24 @@ function filterDb(db, actor, Ops) {
     out.users = users.map(u => ({ id: u.id, name: u.name, role: u.role, position: u.position, unit: u.unit, photo: u.photo }));
   }
 
-  const seesAllCases = role === 'admin' || role === 'staff';
-  if (seesAllCases) {
-    // الموظف يشوف حالات قسمه + اللي هو سجله + الحالات اللي محتاجة قرار عامة (لجنة/اعتماد)
-    out.cases = (db.cases || []).filter(c => role === 'admin' || inUnits(c, myUnits) || c.createdBy === actor.id || c.status === 'under_review' || c.committee === 'pending');
-    out.donations = db.donations || [];
+  if (role === 'admin' || role === 'staff') {
+    // المدير بيشوف الكل. الموظف بيشوف حالات أمانته كاملة، وحالات تانية للعرض فقط
+    // (الحالات قيد المراجعة بتروح للجنة الاستلام والتقييم بالتفاصيل الكاملة)
+    out.cases = (db.cases || []).map(c => {
+      if (Ops.inScope(actor, c)) return Object.assign({}, c, { _scope: 'full' });
+      if (isCommittee && c.status === 'under_review') return Object.assign({}, c, { _scope: 'committee' });
+      const pub = publicCase(c, Ops, db);
+      // بنوضح للأمانات التانية صاحب السجل وأمانته (بدون أي بيانات شخصية)
+      pub.unit = c.unit || { sec: '', unit: '', sub: '' };
+      pub.createdAt = c.createdAt;
+      pub._scope = c.status === 'under_review' ? 'review' : 'public';
+      return pub;
+    });
+    out.donations = (db.donations || []).filter(d => {
+      if (!d.caseId) return true;
+      const dc = (db.cases || []).find(x => x.id === d.caseId);
+      return dc ? Ops.inScope(actor, dc) : true;
+    });
     out.donors = db.donors || [];
     out.audit = (db.audit || []).slice(0, 300);
     out.requests = db.requests || [];
@@ -1074,7 +1444,12 @@ function filterDb(db, actor, Ops) {
     // متطوع: حالاته كاملة + الحالات المعتمدة بشكل عام بدون بيانات شخصية
     const own = (db.cases || []).filter(c => c.createdBy === actor.id);
     const ownIds = new Set(own.map(c => c.id));
-    const others = (db.cases || []).filter(c => ['approved', 'funded'].indexOf(c.status) !== -1 && !ownIds.has(c.id)).map(c => publicCase(c, Ops, db));
+    const others = (db.cases || []).filter(c => ['approved', 'funded'].indexOf(c.status) !== -1 && !ownIds.has(c.id)).map(c => {
+      const pub = publicCase(c, Ops, db);
+      pub.unit = c.unit || { sec: '', unit: '', sub: '' };
+      pub.createdAt = c.createdAt;
+      return pub;
+    });
     out.cases = own.concat(others);
     out.donations = (db.donations || []).filter(d => d.recordedBy === actor.id);
     out.donors = (db.donors || []).map(d => ({ id: d.id, name: d.name, dtype: d.dtype, category: d.category }));
@@ -1083,13 +1458,30 @@ function filterDb(db, actor, Ops) {
   }
 
   out.org = db.org || {};
+  out.myCaps = role === 'admin' ? { committee: true, inventory: true }
+    : { committee: Ops.canDecide(actor), inventory: Ops.canInventory(actor),
+        protocols: Ops.hasUnit(actor, Ops.UNIT_CAPS['protocol.create']),
+        requests: Ops.hasUnit(actor, Ops.UNIT_CAPS['request.status']) };
   out.inventory = db.inventory || [];
-  out.inventoryMoves = (db.inventoryMoves || []).slice(0, 200);
+  const seesStore = role === 'admin' || role === 'staff' || Ops.hasUnit(actor, Ops.UNIT_CAPS['inventory.write']);
+  out.inventoryMoves = (db.inventoryMoves || [])
+    .filter(m => seesStore || m.by === actor.id)
+    .slice(0, 200);
   out.convoys = db.convoys || [];
   out.attendance = db.attendance || [];
   out.protocols = db.protocols || [];
   out.referrals = (db.referrals || []).filter(r => role === 'admin' || role === 'staff' || r.createdBy === actor.id);
-  out.alerts = (db.alerts || []).filter(a => role === 'admin' || role === 'staff' || a.userId === actor.id);
+  const seesMoney = role === 'admin' || (role === 'staff' && Ops.hasUnit(actor, 'u-fin'));
+  out.statements = seesMoney ? (db.statements || []) : [];
+  out.alerts = Ops.alerts(db).filter(a => {
+    if (role === 'admin') return true;
+    if (role === 'staff') {
+      if (a.kind === 'membership') return Ops.inScope(actor, { unit: a.unit });
+      if (!a.unit) return true;
+      return Ops.inScope(actor, { unit: a.unit });
+    }
+    return a.kind === 'membership' && a.refId === actor.id;
+  });
   out.archive = (db.archive || []).map(a => ({ id: a.id, refType: a.refType, refId: a.refId, code: a.code, title: a.title, at: a.at, by: a.by, exportedAt: a.exportedAt }));
   out.version = db.version;
   return out;
@@ -1130,7 +1522,14 @@ function makeHandler({ store, seed, Ops, allowOrigins }) {
 
   async function ensureState() {
     const st = await store.state();
-    if (st && st.db) return st;
+    if (st && st.db) {
+      // ترحيل تلقائي لما شكل البيانات يتغير (زي إضافة الأمانات للسجلات القديمة)
+      if (st.db.version !== 3) {
+        st.db = Ops.normalize(st.db);
+        await store.setState(st);
+      }
+      return st;
+    }
     const db = Ops.normalize(seed);
     const fresh = { db, sessions: {}, limits: {}, createdAt: new Date().toISOString() };
     await store.setState(fresh);
@@ -1329,11 +1728,16 @@ function makeHandler({ store, seed, Ops, allowOrigins }) {
 
 var OPS = globalThis.RibatOps;
 var SEED = globalThis.RIBAT_SEED;
-var ALLOW_ORIGINS = ["https://mahmoud-kidstories.github.io", "https://placeholder.netlify.app"];
+var ALLOW_ORIGINS = ["https://ribat-demo.netlify.app"];
 
 /* ---------- Netlify Functions (Node) ---------- */
 import { getStore } from '@netlify/blobs';
-const blobs = getStore({ name: 'ribat', consistency: 'strong' });
+/* المعاينة (branch deploy / deploy preview) بتاخد مخزن بيانات لوحدها — بيانات النسخة اللايف متتلمسش */
+const CTX = process.env.CONTEXT || 'production';
+const BRANCH = String(process.env.BRANCH || '').replace(/[^A-Za-z0-9-]/g, '-').toLowerCase();
+const STORE_NAME = CTX === 'production' ? 'ribat'
+  : 'ribat-' + CTX.replace(/[^A-Za-z0-9-]/g, '-') + (BRANCH ? '-' + BRANCH : '');
+const blobs = getStore({ name: STORE_NAME, consistency: 'strong' });
 const store = makeStore({
   async read() { const v = await blobs.get('state', { type: 'text' }); return v || null; },
   async write(v) { await blobs.set('state', v); }
